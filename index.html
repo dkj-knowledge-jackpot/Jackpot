@@ -74,7 +74,7 @@
     <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="download-btn-header" download>
         ⬇️ App Download
     </a>
-    <h1 style="margin:0; font-size:18px; letter-spacing:1px;" onclick="adminMode()">DKJ KNOWLEDGE JACKPOT</h1>
+    <h1 style="margin:0; font-size:18px; letter-spacing:1px; cursor:pointer;" onclick="adminMode()">DKJ KNOWLEDGE JACKPOT</h1>
     <div id="uHi" style="font-size: 11px; color: #d1d8e0; margin-top: 5px;">Welcome Guest (Click for Admin)</div>
 </div>
 
@@ -82,13 +82,13 @@
     <div class="vip-badge">HOT DEAL 🔥</div>
     <div class="vip-title">📺 YOUTUBE VIDEO TASK & REWARDS 💰</div>
     <div class="vip-sub">YouTube App mein hamara channel search karein, niche diye gaye thumbnail wali video ko dekhein aur code claim karein!</div>
-    <button class="btn btn-gold btn-large" onclick="openVideoModal()">▶ VIEW VIDEO THUMBNAILS & REWARDS</button>
+    <button type="button" class="btn btn-gold btn-large" onclick="openVideoModal()">▶ VIEW VIDEO THUMBNAILS & REWARDS</button>
 </div>
 
 <div class="card">
     <p style="margin:0; font-weight:bold; color: #7f8c8d; font-size: 12px;">MY WALLET BALANCE</p>
     <div class="bal-text" id="vBal">₹0</div>
-    <button class="btn btn-dark" onclick="showWithdrawForm()">WITHDRAW MONEY (MIN ₹200)</button>
+    <button type="button" class="btn btn-dark" onclick="showWithdrawForm()">WITHDRAW MONEY (MIN ₹200)</button>
 </div>
 
 <!-- TOURNAMENT ENTRY SECTION -->
@@ -100,41 +100,46 @@
         <h3 style="margin:5px 0; color:#d35400;">MEGA POOL</h3>
         <h2 style="margin:5px 0; color:#27ae60;">₹100</h2>
         <p style="font-size:10px; color:#666; margin:2px 0;">Ticket Entry: ₹100</p>
-        <button class="btn btn-gold" onclick="joinDraw(100)">JOIN NOW</button>
+        <button type="button" class="btn btn-gold" onclick="joinDraw(100)">JOIN NOW</button>
     </div>
     <div class="draw-box" style="opacity:0.6; background:#eee;">
         <h3>SILVER</h3>
         <h2>₹200</h2>
-        <button class="btn" style="background:#888; color:white; cursor:not-allowed;">LOCKED</button>
+        <button type="button" class="btn" style="background:#888; color:white; cursor:not-allowed;" disabled>LOCKED</button>
     </div>
     <div class="draw-box" style="opacity:0.6; background:#eee;">
         <h3>GOLD</h3>
         <h2>₹500</h2>
-        <button class="btn" style="background:#888; color:white; cursor:not-allowed;">LOCKED</button>
+        <button type="button" class="btn" style="background:#888; color:white; cursor:not-allowed;" disabled>LOCKED</button>
     </div>
 </div>
 
 <div class="card">
     <p style="margin:0; font-size:12px; font-weight:bold; color:#555;">REFER & EARN: GET ₹10 BONUS</p>
-    <button class="btn btn-gold" onclick="copyInvite()">📋 COPY REFER CODE & LINK</button>
+    <button type="button" class="btn btn-gold" onclick="copyInvite()">📋 COPY REFER CODE & LINK</button>
 </div>
 
 <div style="padding: 10px;">
     <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="btn btn-download" download>📲 DOWNLOAD OFFICIAL APK APP</a>
-    <button class="btn btn-gold" onclick="showReg()">➕ CREATE ACCOUNT</button>
-    <button class="btn btn-dark" onclick="showLogin()">🔑 LOGIN ACCOUNT</button>
-    <button class="btn btn-dark" onclick="showProfile()">👤 MY PROFILE & WITHDRAW HISTORY</button>
-    <button class="btn btn-gold" onclick="showWinners()">🏆 TOP WINNERS (MIN ₹200)</button>
-    <a href="https://t.me/dkj_knowledge_jackoprt" target="_blank" class="btn btn-tg">📢 TELEGRAM CHANNEL</a>
+    <button type="button" class="btn btn-gold" onclick="showReg()">➕ CREATE ACCOUNT</button>
+    <button type="button" class="btn btn-dark" onclick="showLogin()">🔑 LOGIN ACCOUNT</button>
+    <button type="button" class="btn btn-dark" onclick="showProfile()">👤 MY PROFILE & WITHDRAW HISTORY</button>
+    <button type="button" class="btn btn-gold" onclick="showWinners()">🏆 TOP WINNERS (MIN ₹200)</button>
+    <a href="https://t.me/RKTrader2024" target="_blank" rel="noopener noreferrer" class="btn btn-tg">📢 TELEGRAM CHANNEL</a>
 </div>
 
 <div id="popup">
     <div id="pContent"></div>
-    <button class="btn" style="margin-top:20px; background:#e74c3c; color:white; padding:12px 40px; border-radius:10px;" onclick="closePopup()">CLOSE</button>
+    <button type="button" class="btn" style="margin-top:20px; background:#e74c3c; color:white; padding:12px 40px; border-radius:10px;" onclick="closePopup()">CLOSE</button>
 </div>
 
 <script>
-    let currentUser = JSON.parse(localStorage.getItem('dkj_user_login')) || null;
+    let currentUser = null;
+    try {
+        currentUser = JSON.parse(localStorage.getItem('dkj_user_login')) || null;
+    } catch (e) {
+        currentUser = null;
+    }
 
     const firebaseConfig = {
         apiKey: "AIzaSyDxRxlv21GBhqvSLqctiQpJNzkbSCZ_ek",
@@ -148,19 +153,20 @@
     };
 
     try {
-        if (typeof firebase !== 'undefined' && !firebase.apps.length) { 
-            firebase.initializeApp(firebaseConfig); 
+        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
         }
-    } catch(e) { console.error("Firebase Init Error:", e); }
+    } catch (e) { console.error("Firebase Init Error:", e); }
 
     const database = (typeof firebase !== 'undefined' && firebase.database) ? firebase.database() : null;
-    
-    const TG_BOT_TOKEN = "8357735991:AAHUnhnXj0MaNi-Z1XtitwMy994xssKRsyg";
-    const TG_CHAT_ID = "8072402346";
+
+    const ADMIN_UPI = "Q491994723@ybl";
+    const ADMIN_NAME = "DKJ KNOWLEDGE JACKPOT";
+    const DEMO_PDF_LINK = "https://example.com/demo-gk-science-questions.pdf";
 
     const channelInfo = {
         name: "DKJ KNOWLEDGE JACKPOT",
-        profileImg: "https://via.placeholder.com/60?text=DKJ", 
+        profileImg: "https://via.placeholder.com/60?text=DKJ",
         channelUrl: "https://www.youtube.com/@dkj_knowledge_jackpot"
     };
 
@@ -177,72 +183,91 @@
         { name: "Sumit Kumar", prize: 200, mob: "919723XXXX", code: "DKJ-1029" }
     ];
 
-    function closePopup() { 
-        document.getElementById('popup').style.display = 'none'; 
-        document.getElementById('pContent').innerHTML = ''; 
+    function closePopup() {
+        document.getElementById('popup').style.display = 'none';
+        document.getElementById('pContent').innerHTML = '';
     }
 
-    // 🏆 ENTRY FEE (₹100 LUCKY DRAW) FUNCTION
+    function adminMode() {
+        let pass = prompt("Enter Admin Password:");
+        if (pass !== "12345") {
+            if (pass !== null) alert("Wrong Password!");
+            return;
+        }
+        if (!database) return alert("Database not connected!");
+
+        database.ref('drawEntries').once('value', snapshot => {
+            let entries = snapshot.val() || {};
+            let html = "<h2>👑 ADMIN PANEL - ENTRIES</h2>";
+            let total = 0;
+            Object.keys(entries).forEach(mob => {
+                let userEntries = entries[mob] || {};
+                Object.keys(userEntries).forEach(key => {
+                    let en = userEntries[key];
+                    total++;
+                    html += `<div class="list-item"><b>${en.userName}</b> (${en.userMob})<br>Ticket: <span style="color:var(--gold);">${en.ticket}</span> | ₹${en.amount} | ${en.status}<br><small>${en.date}</small></div>`;
+                });
+            });
+            if (total === 0) html += "<p>No entries yet.</p>";
+            document.getElementById('pContent').innerHTML = html;
+            document.getElementById('popup').style.display = 'block';
+        });
+    }
+
     function joinDraw(amt) {
-        if(!currentUser) return alert("Pehle Login ya Register karein!");
-        
+        if (!currentUser) return alert("Pehle Login ya Register karein!");
+        let qrUrl = `upi://pay?pa=${ADMIN_UPI}&pn=${encodeURIComponent(ADMIN_NAME)}&am=${amt}&cu=INR`;
+
         let h = `
             <h2>🎟️ JOIN MEGA LUCKY DRAW (₹${amt})</h2>
-            <p style="font-size:12px; color:#aaa;">UPI QR Code par <b>₹${amt}</b> pay karein aur UTR / Transaction ID submit karke Ticket confirm karein:</p>
-            
+            <p style="font-size:12px; color:#aaa;">UPI QR Code par <b>₹${amt}</b> pay karein aur niche click karke Ticket + PDF unlock karein:</p>
             <div style="background:#fff; padding:10px; border-radius:10px; display:inline-block; margin:10px 0;">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=dkj@upi&pn=DKJ%20KNOWLEDGE%20JACKPOT&am=${amt}" alt="UPI QR Code" style="width:160px; height:160px;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrUrl)}" alt="UPI QR Code" style="width:160px; height:160px;">
             </div>
-            
-            <p style="font-size:12px; color:var(--gold); font-weight:bold; margin:5px 0;">UPI ID: dkj@upi (DKJ KNOWLEDGE JACKPOT)</p>
-            
-            <input id="utrInput" placeholder="Enter 12-Digit UTR / Transaction ID" type="number">
-            <button class="btn btn-gold" onclick="submitDrawEntry(${amt})">SUBMIT & GET TICKET</button>
+            <p style="font-size:12px; color:var(--gold); font-weight:bold; margin:5px 0;">UPI ID: ${ADMIN_UPI} (${ADMIN_NAME})</p>
+            <button type="button" class="btn btn-gold" onclick="submitDrawEntry(${amt})">I HAVE PAID & GET TICKET + PDF</button>
         `;
         document.getElementById('pContent').innerHTML = h;
         document.getElementById('popup').style.display = 'block';
     }
 
     function submitDrawEntry(amt) {
-        let utr = document.getElementById('utrInput').value.trim();
-        if(!utr || utr.length < 6) return alert("Kripya Sahi UTR / Transaction ID Enter Karein!");
-
         let ticketCode = "DKJ-" + Math.floor(1000 + Math.random() * 9000);
         let drawData = {
             ticket: ticketCode,
             userMob: currentUser.mob,
             userName: currentUser.name,
-            utr: utr,
             amount: amt,
-            status: "PENDING",
+            status: "PAID_PENDING_VERIFY",
             date: new Date().toLocaleString()
         };
 
-        if(database) {
-            database.ref('drawEntries/' + currentUser.mob + '/' + Date.now()).set(drawData).then(() => {
-                alert(`✅ Ticket Booked Successfully!\nAapka Ticket Number: ${ticketCode}\nVerification ke baad draw pool me add ho jayega.`);
-                closePopup();
-            }).catch(err => {
-                alert("Database Error: " + err.message);
+        if (database) {
+            database.ref('drawEntries/' + currentUser.mob + '/' + Date.now()).set(drawData).catch(err => {
+                console.log("Database Error:", err.message);
             });
         }
+
+        let h = `
+            <h2>🎉 Ticket Booked Successfully!</h2>
+            <p style="color:#27ae60; font-weight:bold;">Aapka Ticket Number: ${ticketCode}</p>
+            <p style="font-size:12px; color:#ddd;">Aapki ₹${amt} entry save ho gayi hai. Ab aap apni Study PDF download kar sakte hain:</p>
+            <a href="${DEMO_PDF_LINK}" target="_blank" rel="noopener noreferrer" download class="btn btn-download" style="margin-top:15px;">📥 DOWNLOAD GK & SCIENCE PDF (DEMO)</a>
+        `;
+        document.getElementById('pContent').innerHTML = h;
     }
 
-    // 📋 COPY INVITE & REFERRAL LINK FUNCTION (FIXED)
     function copyInvite() {
-        if(!currentUser) {
+        if (!currentUser) {
             alert("Pehle Login ya Register karein taaki aapka refer code ban sake!");
             return;
         }
         let code = currentUser.referCode || "DKJ123";
         let text = `🔥 DKJ Knowledge Jackpot App join karo aur ghar baithe paise kamao!\nMera Refer Code use karo: ${code}\nApp Link: https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp`;
-        
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
                 alert("📋 Refer Code & Link Copy Ho Gaya! Doston ko share karein.");
-            }).catch(() => {
-                fallbackCopyText(text);
-            });
+            }).catch(() => { fallbackCopyText(text); });
         } else {
             fallbackCopyText(text);
         }
@@ -257,11 +282,8 @@
         textArea.select();
         try {
             let successful = document.execCommand('copy');
-            if(successful) {
-                alert("📋 Refer Code & Link Copy Ho Gaya!");
-            } else {
-                alert("Copy nahi ho paya. Yeh raha text: \n\n" + text);
-            }
+            if (successful) alert("📋 Refer Code & Link Copy Ho Gaya!");
+            else alert("Copy nahi ho paya. Yeh raha text:\n\n" + text);
         } catch (err) {
             alert("Copy error: " + text);
         }
@@ -269,8 +291,7 @@
     }
 
     function openVideoModal() {
-        if(!currentUser) return alert("Pehle Login ya Register karein!");
-        
+        if (!currentUser) return alert("Pehle Login ya Register karein!");
         let h = `
             <div class="channel-header-box">
                 <img src="${channelInfo.profileImg}" class="channel-avatar" onerror="this.src='https://via.placeholder.com/60?text=DKJ'" alt="Channel Logo">
@@ -279,12 +300,11 @@
                     <div style="font-size:11px; color:#fff; line-height: 1.4; margin-top: 3px;">
                         🔍 <b>Instructions:</b> YouTube App kholen, hamara channel search karke same thumbnail wali video poori dekhein aur Secret Code prapt karein!
                     </div>
-                    <a href="${channelInfo.channelUrl}" target="_blank" class="btn-sub">🔴 OPEN YOUTUBE APP</a>
+                    <a href="${channelInfo.channelUrl}" target="_blank" rel="noopener noreferrer" class="btn-sub">🔴 OPEN YOUTUBE APP</a>
                 </div>
             </div>
             <p style="font-size:12px; color:#ccc; margin-bottom:15px; font-weight:bold;">Neeche diye gaye Thumbnails ko dekh kar YouTube par wahi video chalayein aur uska sahi code yahan enter karein:</p>
         `;
-        
         ytVideos.forEach(v => {
             let thumbUrl = `https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg`;
             h += `
@@ -294,7 +314,7 @@
                     <div style="color:#27ae60; font-weight:bold; font-size:14px; margin-bottom:8px;">💰 REWARD: +₹${v.reward}</div>
                     <div style="display:flex; gap:6px;">
                         <input id="modal_input_${v.id}" placeholder="Enter Secret Code for Video ${v.id}" style="margin:0; padding:10px; font-size:12px; background:#fff; color:#000;">
-                        <button class="btn btn-gold" onclick="submitVideoCode('${v.id}')" style="margin:0; width:auto; padding:0 15px; font-size:12px;">CLAIM ₹${v.reward}</button>
+                        <button type="button" class="btn btn-gold" onclick="submitVideoCode('${v.id}')" style="margin:0; width:auto; padding:0 15px; font-size:12px;">CLAIM ₹${v.reward}</button>
                     </div>
                 </div>`;
         });
@@ -303,23 +323,19 @@
     }
 
     function submitVideoCode(vId) {
-        if(!currentUser) return alert("Pehle Login karein!");
+        if (!currentUser) return alert("Pehle Login karein!");
         const v = ytVideos.find(x => x.id === vId);
         const inputElem = document.getElementById('modal_input_' + vId);
         const inputCode = inputElem ? inputElem.value.trim() : "";
-        
-        if(!inputCode) return alert("Secret Code enter karein!");
-        if(inputCode.toUpperCase() !== v.secretCode.toUpperCase()) { return alert("Galat Secret Code!"); }
+        if (!inputCode) return alert("Secret Code enter karein!");
+        if (inputCode.toUpperCase() !== v.secretCode.toUpperCase()) return alert("Galat Secret Code!");
 
-        if(database) {
+        if (database) {
             database.ref('users/' + currentUser.mob).once('value', snapshot => {
                 let userVal = snapshot.val() || {};
                 let claimed = userVal.claimedVideos || {};
-                if(claimed[vId]) return alert("Aap is video ka reward pehle hi le chuke hain!");
-
-                let oldBal = userVal.bal || 0;
-                let newBal = oldBal + v.reward;
-                
+                if (claimed[vId]) return alert("Aap is video ka reward pehle hi le chuke hain!");
+                let newBal = (userVal.bal || 0) + v.reward;
                 database.ref('users/' + currentUser.mob).update({
                     bal: newBal,
                     [`claimedVideos/${vId}`]: true
@@ -329,9 +345,7 @@
                     updateUI();
                     alert(`🎉 Badhai ho! ₹${v.reward} Aapke Wallet mein add ho gaye! Total Balance: ₹${newBal}`);
                     closePopup();
-                }).catch(err => {
-                    alert("Error updating balance: " + err.message);
-                });
+                }).catch(err => alert("Error updating balance: " + err.message));
             });
         }
     }
@@ -343,7 +357,7 @@
             <input id="rm" type="number" placeholder="Mobile Number">
             <input id="rp" type="password" placeholder="Set Password">
             <input id="rRef" placeholder="Referral Code (Optional)">
-            <button class="btn btn-gold" onclick="doReg()">CREATE ACCOUNT NOW</button>`;
+            <button type="button" class="btn btn-gold" onclick="doReg()">CREATE ACCOUNT NOW</button>`;
         document.getElementById('popup').style.display = 'block';
     }
 
@@ -351,39 +365,27 @@
         let n = document.getElementById('rn').value.trim();
         let m = document.getElementById('rm').value.trim();
         let p = document.getElementById('rp').value.trim();
-        
-        if(!n || !m || !p) return alert("Kripya Naam, Mobile Number aur Password saari details bharein!");
-        if(m.length < 10) return alert("Kripya sahi 10-digit mobile number daalein!");
-
+        if (!n || !m || !p) return alert("Kripya Naam, Mobile Number aur Password saari details bharein!");
+        if (m.length < 10) return alert("Kripya sahi 10-digit mobile number daalein!");
         let cleanName = n.replace(/[^a-zA-Z]/g, "").toLowerCase() || "user";
         let referCode = cleanName + "_" + Math.floor(1000 + Math.random() * 9000);
 
-        if(database) {
+        if (database) {
             database.ref('users/' + m).once('value').then(snapshot => {
-                if(snapshot.exists()) {
+                if (snapshot.exists()) {
                     alert("Ye mobile number pehle se registered hai! Kripya Login karein.");
                     return;
                 }
-
                 database.ref('users/' + m).set({
-                    name: n, 
-                    mob: m, 
-                    pass: p, 
-                    bal: 0, 
-                    referCode: referCode, 
-                    createdAt: Date.now()
+                    name: n, mob: m, pass: p, bal: 0, referCode: referCode, createdAt: Date.now()
                 }).then(() => {
                     currentUser = { name: n, mob: m, bal: 0, referCode: referCode };
                     localStorage.setItem('dkj_user_login', JSON.stringify(currentUser));
                     updateUI();
                     alert("✅ Account Successfully Created! Aapka Refer Code: " + referCode);
                     closePopup();
-                }).catch(error => {
-                    alert("Registration Failed: " + error.message);
-                });
-            }).catch(error => {
-                alert("Database Error: " + error.message);
-            });
+                }).catch(error => alert("Registration Failed: " + error.message));
+            }).catch(error => alert("Database Error: " + error.message));
         }
     }
 
@@ -392,36 +394,34 @@
             <h2>LOGIN ACCOUNT</h2>
             <input id="lm" type="number" placeholder="Mobile Number">
             <input id="lp" type="password" placeholder="Password">
-            <button class="btn btn-gold" onclick="doLogin()">LOGIN NOW</button>`;
+            <button type="button" class="btn btn-gold" onclick="doLogin()">LOGIN NOW</button>`;
         document.getElementById('popup').style.display = 'block';
     }
 
     function doLogin() {
         let m = document.getElementById('lm').value.trim();
         let p = document.getElementById('lp').value.trim();
-        if(!m || !p) return alert("Mobile number aur Password daalein!");
-
-        if(database) {
+        if (!m || !p) return alert("Mobile number aur Password daalein!");
+        if (database) {
             database.ref('users/' + m).once('value').then(s => {
                 let u = s.val();
-                if(u && u.pass == p) { 
+                if (u && u.pass == p) {
                     currentUser = u;
-                    localStorage.setItem('dkj_user_login', JSON.stringify(u)); 
+                    localStorage.setItem('dkj_user_login', JSON.stringify(u));
                     updateUI();
-                    alert("Login Successful!"); 
+                    alert("Login Successful!");
                     closePopup();
-                } else { 
-                    alert("Wrong Mobile Number or Password!"); 
+                } else {
+                    alert("Wrong Mobile Number or Password!");
                 }
             });
         }
     }
 
     function showWithdrawForm() {
-        if(!currentUser) return alert("Pehle Login Karein!");
+        if (!currentUser) return alert("Pehle Login Karein!");
         let currentBal = currentUser.bal || 0;
-        if(currentBal < 200) return alert("Minimum withdrawal limit ₹200 hai! Aapka Balance ₹" + currentBal + " hai.");
-        
+        if (currentBal < 200) return alert("Minimum withdrawal limit ₹200 hai! Aapka Balance ₹" + currentBal + " hai.");
         document.getElementById('pContent').innerHTML = `
             <h2>WITHDRAW MONEY</h2>
             <p style="color:#27ae60; font-weight:bold; font-size:16px;">Available Balance: ₹${currentBal}</p>
@@ -430,37 +430,29 @@
             <input id="wBank" placeholder="Bank Name / UPI App">
             <input id="wAcc" placeholder="Account No. / UPI ID">
             <input id="wIFSC" placeholder="IFSC Code (Bank ke liye)">
-            <button class="btn btn-gold" onclick="doWithdraw()">SUBMIT WITHDRAWAL REQUEST</button>`;
+            <button type="button" class="btn btn-gold" onclick="doWithdraw()">SUBMIT WITHDRAWAL REQUEST</button>`;
         document.getElementById('popup').style.display = 'block';
     }
 
     function doWithdraw() {
-        let reqAmt = parseInt(document.getElementById('wAmt').value);
+        let reqAmt = parseInt(document.getElementById('wAmt').value, 10);
         let name = document.getElementById('wName').value.trim();
         let bank = document.getElementById('wBank').value.trim();
         let acc = document.getElementById('wAcc').value.trim();
         let ifsc = document.getElementById('wIFSC').value.trim() || 'N/A';
 
-        if(!reqAmt || reqAmt < 200) return alert("Minimum Withdrawal ₹200 hona chahiye!");
-        if(reqAmt > (currentUser.bal || 0)) return alert("Aapka Wallet Balance kam hai!");
-        if(!name || !bank || !acc) return alert("Kripya saari bank/UPI details bharein!");
+        if (!reqAmt || reqAmt < 200) return alert("Minimum Withdrawal ₹200 hona chahiye!");
+        if (reqAmt > (currentUser.bal || 0)) return alert("Aapka Wallet Balance kam hai!");
+        if (!name || !bank || !acc) return alert("Kripya saari bank/UPI details bharein!");
 
         let newBal = currentUser.bal - reqAmt;
         let withdrawId = 'W_' + Date.now();
         let withdrawData = {
-            id: withdrawId,
-            userMob: currentUser.mob,
-            userName: currentUser.name,
-            amt: reqAmt,
-            accName: name,
-            bankName: bank,
-            accNo: acc,
-            ifsc: ifsc,
-            status: 'PENDING',
-            date: new Date().toLocaleString()
+            id: withdrawId, userMob: currentUser.mob, userName: currentUser.name, amt: reqAmt,
+            accName: name, bankName: bank, accNo: acc, ifsc: ifsc, status: 'PENDING', date: new Date().toLocaleString()
         };
 
-        if(database) {
+        if (database) {
             database.ref('users/' + currentUser.mob).update({ bal: newBal });
             database.ref('pendingWithdrawals/' + withdrawId).set(withdrawData).then(() => {
                 currentUser.bal = newBal;
@@ -473,20 +465,20 @@
     }
 
     function showProfile() {
-        if(!currentUser) return alert("Login First!");
+        if (!currentUser) return alert("Login First!");
         let h = `<h2>👤 MY PROFILE</h2>
                  <p><b>Name:</b> ${currentUser.name}</p>
                  <p><b>Mobile:</b> ${currentUser.mob}</p>
-                 <p><b>Balance:</b> ₹${currentUser.bal||0}</p>
+                 <p><b>Balance:</b> ₹${currentUser.bal || 0}</p>
                  <p><b>Refer Code:</b> <span style="color:var(--gold);">${currentUser.referCode}</span></p>
-                 <button class="btn btn-dark" onclick="logout()" style="margin-top:15px;">LOGOUT</button>`;
+                 <button type="button" class="btn btn-dark" onclick="logout()" style="margin-top:15px;">LOGOUT</button>`;
         document.getElementById('pContent').innerHTML = h;
         document.getElementById('popup').style.display = 'block';
     }
 
-    function logout() { 
-        localStorage.removeItem('dkj_user_login'); 
-        location.reload(); 
+    function logout() {
+        localStorage.removeItem('dkj_user_login');
+        location.reload();
     }
 
     function showWinners() {
@@ -499,11 +491,11 @@
     }
 
     function updateUI() {
-        if(currentUser) {
+        if (currentUser) {
             const uHi = document.getElementById('uHi');
             const vBal = document.getElementById('vBal');
-            if(uHi) uHi.innerText = "Hi, " + currentUser.name + " (Code: " + currentUser.referCode + ")";
-            if(vBal) vBal.innerText = "₹" + (currentUser.bal || 0);
+            if (uHi) uHi.innerText = "Hi, " + currentUser.name + " (Code: " + currentUser.referCode + ")";
+            if (vBal) vBal.innerText = "₹" + (currentUser.bal || 0);
         }
     }
 
