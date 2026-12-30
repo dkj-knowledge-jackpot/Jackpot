@@ -3,143 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>DKJ KNOWLEDGE JACKPOT - WATCH & EARN</title>
-    <!-- Firebase Scripts -->
+    <title>DKJ KNOWLEDGE JACKPOT - QUIZ, PDF & REWARDS</title>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
     <style>
         :root { --gold: #f39c12; --dark: #0f2027; --tg-blue: #0088cc; --green: #27ae60; --red: #e74c3c; }
         * { box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; margin: 0; padding-top: env(safe-area-inset-top, 28px); padding-bottom: 90px; }
-        
-        .header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: var(--gold); padding: 15px; text-align: center; border-bottom: 3px solid var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; }
-        
-        .download-btn-header {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: linear-gradient(135deg, #27ae60, #2ea043);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: bold;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            border: 1px solid #fff;
-        }
-        .download-btn-header:active { transform: scale(0.95); }
-
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; margin: 0; padding-top: env(safe-area-inset-top, 28px); padding-bottom: 95px; }
         .marquee-box { background: #111; color: #fff; padding: 8px 6px; font-weight: bold; font-size: 13px; border-bottom: 1px solid var(--gold); }
-        
-        .vip-earn-box { background: linear-gradient(135deg, #ffffff, #fff9e6); margin: 15px; padding: 20px; border-radius: 20px; border: 3px solid var(--gold); box-shadow: 0 8px 25px rgba(243, 156, 18, 0.25); text-align: center; position: relative; overflow: hidden; }
-        .vip-badge { position: absolute; top: 0; right: 0; background: var(--red); color: white; padding: 4px 15px; font-size: 11px; font-weight: bold; border-bottom-left-radius: 12px; }
-        .vip-title { font-size: 20px; font-weight: 900; color: #2c3e50; margin-bottom: 8px; }
-        .vip-sub { font-size: 13px; color: #666; margin-bottom: 15px; font-weight: 600; }
-        
-        .card { background: white; margin: 14px; padding: 18px; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; border: 1px solid #e1e8ed; }
-        .bal-text { font-size: 38px; color: var(--green); font-weight: 800; margin: 8px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
-        
-        .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; display: block; text-decoration: none; text-align: center; font-size: 14px; outline: none; }
-        .btn:hover { opacity: 0.9; }
+        .header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: var(--gold); padding: 15px; text-align: center; border-bottom: 3px solid var(--gold); position: relative; }
+        .download-btn-header { position: absolute; top: 12px; right: 12px; background: linear-gradient(135deg, #27ae60, #2ea043); color: #fff; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 11px; font-weight: bold; border: 1px solid #fff; }
+        .card, .vip-earn-box { background: #fff; margin: 14px; padding: 16px; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; border: 1px solid #e1e8ed; }
+        .vip-earn-box { background: linear-gradient(135deg, #fff, #fff9e6); border: 3px solid var(--gold); position: relative; overflow: hidden; }
+        .vip-badge { position: absolute; top: 0; right: 0; background: var(--red); color: #fff; padding: 4px 14px; font-size: 11px; font-weight: bold; border-bottom-left-radius: 12px; }
+        .bal-text { font-size: 36px; color: var(--green); font-weight: 800; margin: 6px 0; }
+        .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 9px; display: block; text-decoration: none; text-align: center; font-size: 14px; }
         .btn:active { transform: scale(0.98); }
-        .btn-dark { background: var(--dark); color: white; }
-        .btn-gold { background: linear-gradient(135deg, #f39c12, #e67e22); color: white; box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3); }
-        .btn-tg { background: var(--tg-blue); color: white; }
-        .btn-download { background: linear-gradient(135deg, #27ae60, #1e8449); color: white; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); }
-        .btn-large { padding: 16px; font-size: 16px; border-radius: 12px; }
-        
-        .channel-header-box { background: #111; padding: 15px; border-radius: 12px; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid var(--gold); }
-        .channel-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
-        .yt-thumb-static { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; border: 2px solid #f39c12; pointer-events: none; }
-        .btn-sub { background: #fff; color: #ff0000; font-weight: bold; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 11px; display: inline-block; margin-top: 5px; }
-
+        .btn-dark { background: var(--dark); color: #fff; }
+        .btn-gold { background: linear-gradient(135deg, #f39c12, #e67e22); color: #fff; }
+        .btn-green { background: linear-gradient(135deg, #27ae60, #1e8449); color: #fff; }
+        .btn-tg { background: var(--tg-blue); color: #fff; }
         .scroll-box { display: flex; overflow-x: auto; padding: 10px; gap: 12px; }
-        .draw-box { min-width: 150px; background: white; padding: 15px; border-radius: 14px; border: 2px solid var(--dark); text-align: center; color: #000; box-shadow: 0 3px 8px rgba(0,0,0,0.05); }
-
-        #popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 9999; color: white; padding: 15px; text-align: center; overflow-y: auto; }
-        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; font-weight: bold; color: #000; outline: none; }
-        .list-item { background: #222; padding: 12px; border-radius: 8px; margin-bottom: 8px; text-align: left; border-left: 4px solid var(--gold); }
+        .draw-box { min-width: 155px; background: #fff; padding: 14px; border-radius: 14px; border: 2px solid var(--dark); text-align: center; color: #000; }
+        .potli-banner { margin: 12px 14px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, #c0392b, #e74c3c); color: #fff; border: 2px solid var(--gold); display: none; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 6px 18px rgba(192,57,43,0.35); }
+        .potli-icon { font-size: 36px; line-height: 1; }
+        .result-banner { margin: 12px 14px; padding: 14px; border-radius: 14px; font-weight: bold; text-align: center; display: none; }
+        .result-win { background: #eafaf1; color: #1e8449; border: 2px solid #27ae60; }
+        .result-lose { background: #fdedec; color: #922b21; border: 2px solid #e74c3c; }
+        #popup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 9999; color: #fff; padding: 16px; text-align: left; overflow-y: auto; }
+        .popup-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+        input, select { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #ccc; font-weight: bold; color: #000; }
+        .list-item { background: #222; padding: 11px; border-radius: 8px; margin-bottom: 8px; text-align: left; border-left: 4px solid var(--gold); font-size: 13px; }
+        .option-box { display: block; text-align: left; background: #1e272e; color: #fff; padding: 11px; border-radius: 8px; margin: 7px 0; border: 1px solid #485460; cursor: pointer; }
+        .option-box input { width: auto; margin-right: 8px; }
+        .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; background: #eee; color: #222; }
     </style>
 </head>
 <body>
 
-<div class="marquee-box"><marquee>🔥 YouTube par Jao, Thumbnail Pehchano, Video Dekho & Secret Code Dalkar Paise Kamao! 🔥</marquee></div>
+<div class="marquee-box"><marquee>🔥 5 Din Entry • 6th Din MCQ Test (No Minimize!) • 7th Din Result • 20 Paid ₹500 Refer = ₹2000 Red Envelope • 50 Paid ₹500 Refer = ₹5000 Red Envelope 🔥</marquee></div>
 
 <div class="header">
-    <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="download-btn-header" download>
-        ⬇️ App Download
-    </a>
-    <h1 style="margin:0; font-size:18px; letter-spacing:1px; cursor:pointer;" onclick="adminMode()">DKJ KNOWLEDGE JACKPOT</h1>
-    <div id="uHi" style="font-size: 11px; color: #d1d8e0; margin-top: 5px;">Welcome Guest (Click for Admin)</div>
+    <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="download-btn-header" download>⬇️ App</a>
+    <h1 id="adminTitleBtn" style="margin:0; font-size:18px; cursor:pointer;">DKJ KNOWLEDGE JACKPOT</h1>
+    <div id="uHi" style="font-size:11px; color:#d1d8e0; margin-top:4px;">Welcome Guest (Click title for Admin)</div>
+    <div id="phaseBadge" style="font-size:11px; color:var(--gold); margin-top:4px;">Schedule: Loading...</div>
+</div>
+
+<div id="resultBanner" class="result-banner"></div>
+
+<div id="potliBanner" class="potli-banner">
+    <div style="display:flex; align-items:center; gap:10px; text-align:left;">
+        <div class="potli-icon">🧧</div>
+        <div>
+            <div id="potliTitle" style="font-size:15px; font-weight:900;">RED ENVELOPE READY!</div>
+            <div id="potliSub" style="font-size:12px; opacity:0.95;">Target pura ho gaya hai.</div>
+        </div>
+    </div>
+    <button type="button" id="claimPotliBtn" class="btn btn-gold" style="width:auto; margin:0; padding:10px 14px; white-space:nowrap;">CLAIM NOW</button>
 </div>
 
 <div class="vip-earn-box">
-    <div class="vip-badge">HOT DEAL 🔥</div>
-    <div class="vip-title">📺 YOUTUBE VIDEO TASK & REWARDS 💰</div>
-    <div class="vip-sub">YouTube App mein hamara channel search karein, niche diye gaye thumbnail wali video ko dekhein aur code claim karein!</div>
-    <button type="button" class="btn btn-gold btn-large" onclick="openVideoModal()">▶ VIEW VIDEO THUMBNAILS & REWARDS</button>
+    <div class="vip-badge">MCQ + PDF 🔥</div>
+    <div style="font-size:19px; font-weight:900; color:#2c3e50;">📝 10-QUESTION GK & SCIENCE TEST</div>
+    <div style="font-size:12px; color:#555; margin:6px 0 12px;">Test ke dauran screen minimize karne par test automatically submit ho jayega.</div>
+    <button type="button" id="startTestBtn" class="btn btn-gold">▶ START 10-Q MCQ TEST</button>
 </div>
 
 <div class="card">
-    <p style="margin:0; font-weight:bold; color: #7f8c8d; font-size: 12px;">MY WALLET BALANCE</p>
+    <div style="font-size:12px; color:#7f8c8d; font-weight:bold;">MY WALLET BALANCE</div>
     <div class="bal-text" id="vBal">₹0</div>
-    <button type="button" class="btn btn-dark" onclick="showWithdrawForm()">WITHDRAW MONEY (MIN ₹200)</button>
+    <div id="refStats" style="font-size:12px; color:#444;">Paid ₹500 Referrals: 0 | Total Ref Bonus: ₹0</div>
+    <button type="button" id="withdrawBtn" class="btn btn-dark">WITHDRAW MONEY (₹500 – ₹21,000)</button>
 </div>
 
-<!-- TOURNAMENT ENTRY SECTION -->
-<div style="padding: 0 14px;">
-    <h3 style="margin: 10px 0 5px 0; font-size: 15px; color: #333;">🎟️ LUCKY DRAW TOURNAMENTS</h3>
-</div>
+<div style="padding:0 14px;"><h3 style="margin:8px 0 4px; font-size:15px;">🎟️ ENTRY POOLS (5-DAY ENTRY WINDOW)</h3></div>
 <div class="scroll-box">
-    <div class="draw-box" style="border-color: var(--gold); background: #fff9e6;">
-        <h3 style="margin:5px 0; color:#d35400;">MEGA POOL</h3>
-        <h2 style="margin:5px 0; color:#27ae60;">₹100</h2>
-        <p style="font-size:10px; color:#666; margin:2px 0;">Ticket Entry: ₹100</p>
-        <button type="button" class="btn btn-gold" onclick="joinDraw(100)">JOIN NOW</button>
+    <div class="draw-box" style="border-color:var(--gold); background:#fff9e6;">
+        <h3 style="margin:4px 0; color:#d35400;">POOL A</h3>
+        <h2 style="margin:4px 0; color:#27ae60;">₹100</h2>
+        <div style="font-size:10px; color:#666;">PDF + Quiz Entry</div>
+        <button type="button" class="btn btn-gold join-draw-btn" data-amt="100">JOIN ₹100</button>
     </div>
-    <div class="draw-box" style="opacity:0.6; background:#eee;">
-        <h3>SILVER</h3>
-        <h2>₹200</h2>
-        <button type="button" class="btn" style="background:#888; color:white; cursor:not-allowed;" disabled>LOCKED</button>
+    <div class="draw-box" style="border-color:#2980b9; background:#eaf2f8;">
+        <h3 style="margin:4px 0; color:#2980b9;">POOL B</h3>
+        <h2 style="margin:4px 0; color:#27ae60;">₹200</h2>
+        <div style="font-size:10px; color:#666;">PDF + Quiz Entry</div>
+        <button type="button" class="btn join-draw-btn" data-amt="200" style="background:#2980b9; color:#fff;">JOIN ₹200</button>
     </div>
-    <div class="draw-box" style="opacity:0.6; background:#eee;">
-        <h3>GOLD</h3>
-        <h2>₹500</h2>
-        <button type="button" class="btn" style="background:#888; color:white; cursor:not-allowed;" disabled>LOCKED</button>
+    <div class="draw-box" style="border-color:#8e44ad; background:#f4ecf7;">
+        <h3 style="margin:4px 0; color:#8e44ad;">RED ENV POOL</h3>
+        <h2 style="margin:4px 0; color:#27ae60;">₹500</h2>
+        <div style="font-size:10px; color:#666;">Counts for 20/50 Refer</div>
+        <button type="button" class="btn join-draw-btn" data-amt="500" style="background:#8e44ad; color:#fff;">JOIN ₹500</button>
     </div>
 </div>
 
 <div class="card">
-    <p style="margin:0; font-size:12px; font-weight:bold; color:#555;">REFER & EARN: GET ₹10 BONUS</p>
-    <button type="button" class="btn btn-gold" onclick="copyInvite()">📋 COPY REFER CODE & LINK</button>
+    <div style="font-size:12px; font-weight:bold; color:#444;">REFER & EARN: ₹10 PER REFER + ₹500 ENTRY RED ENVELOPE (20→₹2K, 50→₹5K)</div>
+    <button type="button" id="copyInviteBtn" class="btn btn-gold">📋 COPY REFER CODE & LINK</button>
 </div>
 
-<div style="padding: 10px;">
-    <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="btn btn-download" download>📲 DOWNLOAD OFFICIAL APK APP</a>
-    <button type="button" class="btn btn-gold" onclick="showReg()">➕ CREATE ACCOUNT</button>
-    <button type="button" class="btn btn-dark" onclick="showLogin()">🔑 LOGIN ACCOUNT</button>
-    <button type="button" class="btn btn-dark" onclick="showProfile()">👤 MY PROFILE & WITHDRAW HISTORY</button>
-    <button type="button" class="btn btn-gold" onclick="showWinners()">🏆 TOP WINNERS (MIN ₹200)</button>
+<div style="padding:10px;">
+    <button type="button" id="regBtn" class="btn btn-gold">➕ CREATE ACCOUNT (GET USER ID)</button>
+    <button type="button" id="loginBtn" class="btn btn-dark">🔑 LOGIN WITH USER ID</button>
+    <button type="button" id="profileBtn" class="btn btn-dark">👤 PROFILE, REFERRALS (100/200/500) & WITHDRAW HISTORY</button>
+    <button type="button" id="winnersBtn" class="btn btn-gold">🏆 TOP WINNERS</button>
+    <button type="button" id="tcBtn" class="btn" style="background:#444; color:#fff;">📄 TERMS & CONDITIONS</button>
     <a href="https://t.me/RKTrader2024" target="_blank" rel="noopener noreferrer" class="btn btn-tg">📢 TELEGRAM CHANNEL</a>
 </div>
 
 <div id="popup">
-    <div id="pContent"></div>
-    <button type="button" class="btn" style="margin-top:20px; background:#e74c3c; color:white; padding:12px 40px; border-radius:10px;" onclick="closePopup()">CLOSE</button>
+    <div class="popup-inner">
+        <div id="pContent"></div>
+        <button type="button" id="closePopupBtn" class="btn" style="background:#e74c3c; color:#fff; margin-top:18px;">CLOSE</button>
+    </div>
 </div>
 
 <script>
-    let currentUser = null;
-    try {
-        currentUser = JSON.parse(localStorage.getItem('dkj_user_login')) || null;
-    } catch (e) {
-        currentUser = null;
-    }
+    const ADMIN_UPI = "Q491994723@ybl";
+    const ADMIN_NAME = "DKJ KNOWLEDGE JACKPOT";
+    const DEMO_PDF_LINK = "https://example.com/demo-gk-science-questions.pdf";
+    const TELEGRAM_WEBHOOK_URL = ""; // Optional: Google Apps Script Web App URL for Telegram alerts
+    const CYCLE_START_KEY = "dkj_cycle_start_ms";
 
     const firebaseConfig = {
         apiKey: "AIzaSyDxRxlv21GBhqvSLqctiQpJNzkbSCZ_ek",
@@ -152,356 +138,441 @@
         measurementId: "G-TXSBGKZKC"
     };
 
+    let database = null;
     try {
-        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
+        if (typeof firebase !== "undefined") {
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
         }
-    } catch (e) { console.error("Firebase Init Error:", e); }
+    } catch (e) { console.error("Firebase init:", e); }
 
-    const database = (typeof firebase !== 'undefined' && firebase.database) ? firebase.database() : null;
-
-    const ADMIN_UPI = "Q491994723@ybl";
-    const ADMIN_NAME = "DKJ KNOWLEDGE JACKPOT";
-    const DEMO_PDF_LINK = "https://example.com/demo-gk-science-questions.pdf";
-
-    const channelInfo = {
-        name: "DKJ KNOWLEDGE JACKPOT",
-        profileImg: "https://via.placeholder.com/60?text=DKJ",
-        channelUrl: "https://www.youtube.com/@dkj_knowledge_jackpot"
-    };
-
-    const ytVideos = [
-        { id: "v1", title: "Video 1: Basic Knowledge Challenge", ytId: "HZXhp5GoXig", reward: 5, secretCode: "DKJ101" },
-        { id: "v2", title: "Video 2: Mega Jackpot Winning Tricks", ytId: "3JZ_D3ELwOQ", reward: 10, secretCode: "DKJ202" },
-        { id: "v3", title: "Video 3: Daily Quiz Bonus Video", ytId: "L_LUpnjgPso", reward: 5, secretCode: "DKJ303" },
-        { id: "v4", title: "Video 4: Special Reward Video", ytId: "fJ9rUzIMcZQ", reward: 5, secretCode: "DKJ404" },
-        { id: "v5", title: "Video 5: Mega Giveaway Code", ytId: "kJQP7kiw5Fk", reward: 10, secretCode: "DKJ505" }
+    const MCQ_BANK = [
+        { q: "Bharat ka rashtriya pakshi kaun sa hai?", opts: ["Mor", "Tota", "Kabutar", "Baaz"], ans: 0 },
+        { q: "Surya ke sabse nazdeek kaun sa grah hai?", opts: ["Mangal", "Budh", "Shani", "Prithvi"], ans: 1 },
+        { q: "Paani ka rasayanik sutra kya hai?", opts: ["CO2", "H2O", "NaCl", "O2"], ans: 1 },
+        { q: "Samvidhan Divas kab manaya jata hai?", opts: ["15 August", "26 January", "26 November", "2 October"], ans: 2 },
+        { q: "Sabse bada mahasagar kaun sa hai?", opts: ["Hind", "Atlantik", "Prashant", "Arktik"], ans: 2 },
+        { q: "Bijli ki ikai (unit) kya hai?", opts: ["Watt", "Volt", "Ampere", "Ohm"], ans: 0 },
+        { q: "Bharat ki rajdhani kya hai?", opts: ["Mumbai", "Kolkata", "New Delhi", "Chennai"], ans: 2 },
+        { q: "Vitamin C kis mein paya jata hai?", opts: ["Chawal", "Santra", "Ghee", "Aanda"], ans: 1 },
+        { q: "Computer ka brain kise kehte hain?", opts: ["RAM", "CPU", "Mouse", "Monitor"], ans: 1 },
+        { q: "Prithvi par sabse tezi se ghoomne wali cheez kya hai?", opts: ["Hawa", "Awaaz", "Roshni", "Train"], ans: 2 }
     ];
 
-    const demoWinners = [
-        { name: "Rahul Sharma", prize: 500, mob: "919812XXXX", code: "DKJ-4821" },
-        { name: "Sumit Kumar", prize: 200, mob: "919723XXXX", code: "DKJ-1029" }
-    ];
+    let currentUser = null;
+    try { currentUser = JSON.parse(localStorage.getItem("dkj_user_login")) || null; } catch (e) {}
 
-    function closePopup() {
-        document.getElementById('popup').style.display = 'none';
-        document.getElementById('pContent').innerHTML = '';
+    let testState = { active: false, idx: 0, answers: [], submitted: false };
+
+    function getCycleDay() {
+        let start = Number(localStorage.getItem(CYCLE_START_KEY));
+        if (!start) { start = Date.now(); localStorage.setItem(CYCLE_START_KEY, String(start)); }
+        const days = Math.floor((Date.now() - start) / 86400000) + 1;
+        return ((days - 1) % 7) + 1; // 1-5 Entry, 6 Test, 7 Result
     }
 
-    function adminMode() {
-        let pass = prompt("Enter Admin Password:");
-        if (pass !== "12345") {
-            if (pass !== null) alert("Wrong Password!");
+    function openPopup(html) {
+        document.getElementById("pContent").innerHTML = html;
+        document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+        document.getElementById("pContent").innerHTML = "";
+    }
+
+    function saveUser(u) {
+        currentUser = u;
+        localStorage.setItem("dkj_user_login", JSON.stringify(u));
+        if (database && u && u.userId) {
+            database.ref("users/" + u.userId).set(u).catch(() => {});
+        }
+        updateUI();
+    }
+
+    function getPaid500Count(u) {
+        const refs = (u && u.referrals) || [];
+        return refs.filter(r => Number(r.entryAmount) === 500 && r.status === "PAID").length;
+    }
+
+    function checkRedEnvelope(u) {
+        const banner = document.getElementById("potliBanner");
+        if (!u) { banner.style.display = "none"; return; }
+        const count500 = getPaid500Count(u);
+        const claimed = u.claimedEnvelopes || {};
+        let reward = 0, tier = "";
+        if (count500 >= 50 && !claimed["5000"]) { reward = 5000; tier = "5000"; }
+        else if (count500 >= 20 && !claimed["2000"]) { reward = 2000; tier = "2000"; }
+
+        if (reward > 0) {
+            banner.style.display = "flex";
+            document.getElementById("potliTitle").innerText = `RED ENVELOPE: ₹${reward} UNLOCKED!`;
+            document.getElementById("potliSub").innerText = `${count500} paid ₹500 referrals pure ho gaye.`;
+            document.getElementById("claimPotliBtn").onclick = () => {
+                if (u.claimedEnvelopes && u.claimedEnvelopes[tier]) return;
+                u.claimedEnvelopes = Object.assign({}, u.claimedEnvelopes, { [tier]: true });
+                u.bal = (Number(u.bal) || 0) + reward;
+                saveUser(u);
+                banner.style.display = "none";
+                alert(`🧧 ₹${reward} Red Envelope aapke wallet mein add ho gaya!`);
+            };
+        } else {
+            banner.style.display = "none";
+        }
+    }
+
+    function syncWinnerAnnouncement(u) {
+        const el = document.getElementById("resultBanner");
+        if (!database || !u) { el.style.display = "none"; return; }
+        database.ref("announcement").once("value", snap => {
+            const ann = snap.val();
+            if (!ann || !ann.winnerUserId) { el.style.display = "none"; return; }
+            el.style.display = "block";
+            if (String(ann.winnerUserId).toUpperCase() === String(u.userId).toUpperCase()) {
+                el.className = "result-banner result-win";
+                el.innerText = `🎉 CONGRATULATIONS ${u.name}! Aap is draw ke Winner hain!`;
+            } else {
+                el.className = "result-banner result-lose";
+                el.innerText = `Better Luck Next Time, ${u.name}! Winner: ${ann.winnerName || ann.winnerUserId}`;
+            }
+        }, () => { el.style.display = "none"; });
+    }
+
+    function updateUI() {
+        const day = getCycleDay();
+        const phaseText = day <= 5 ? `Day ${day}/5: Entry Open` : (day === 6 ? "Day 6/7: MCQ Test Day" : "Day 7/7: Winner Announcement");
+        document.getElementById("phaseBadge").innerText = "Schedule: " + phaseText;
+
+        if (!currentUser) {
+            document.getElementById("uHi").innerText = "Welcome Guest (Click title for Admin)";
+            document.getElementById("vBal").innerText = "₹0";
+            document.getElementById("refStats").innerText = "Paid ₹500 Referrals: 0 | Total Ref Bonus: ₹0";
+            checkRedEnvelope(null);
             return;
         }
-        if (!database) return alert("Database not connected!");
+        const count500 = getPaid500Count(currentUser);
+        const refBonus = Number(currentUser.refBonusTotal) || 0;
+        document.getElementById("uHi").innerText = `Hi, ${currentUser.name} | ID: ${currentUser.userId}`;
+        document.getElementById("vBal").innerText = "₹" + (Number(currentUser.bal) || 0);
+        document.getElementById("refStats").innerText = `Paid ₹500 Referrals: ${count500} | Total Ref Bonus: ₹${refBonus}`;
+        checkRedEnvelope(currentUser);
+        syncWinnerAnnouncement(currentUser);
+    }
 
-        database.ref('drawEntries').once('value', snapshot => {
-            let entries = snapshot.val() || {};
-            let html = "<h2>👑 ADMIN PANEL - ENTRIES</h2>";
-            let total = 0;
-            Object.keys(entries).forEach(mob => {
-                let userEntries = entries[mob] || {};
-                Object.keys(userEntries).forEach(key => {
-                    let en = userEntries[key];
-                    total++;
-                    html += `<div class="list-item"><b>${en.userName}</b> (${en.userMob})<br>Ticket: <span style="color:var(--gold);">${en.ticket}</span> | ₹${en.amount} | ${en.status}<br><small>${en.date}</small></div>`;
+    function showReg() {
+        const boundId = localStorage.getItem("dkj_device_bound_id");
+        if (boundId) alert(`⚠️ Ek mobile mein sirf 1 ID allowed hai. Bound ID: ${boundId}`);
+        openPopup(`
+            <h2>CREATE ACCOUNT</h2>
+            <input id="rn" placeholder="Full Name">
+            <input id="rm" type="number" placeholder="Mobile Number (10 digits)">
+            <input id="rp" type="password" placeholder="Create Password">
+            <input id="rRefBy" placeholder="Referrer User ID (Optional)">
+            <button type="button" id="doRegBtn" class="btn btn-gold">REGISTER & GET USER ID</button>
+        `);
+        document.getElementById("doRegBtn").addEventListener("click", () => {
+            const name = document.getElementById("rn").value.trim();
+            const mob = document.getElementById("rm").value.trim();
+            const pass = document.getElementById("rp").value.trim();
+            const refBy = document.getElementById("rRefBy").value.trim().toUpperCase();
+            if (!name || mob.length < 10 || !pass) return alert("Naam, 10-digit mobile aur password bharein.");
+            const existingBound = localStorage.getItem("dkj_device_bound_id");
+            if (existingBound) return alert(`🚫 Is mobile par pehle se ID (${existingBound}) registered hai.`);
+
+            const userId = "DKJ" + Math.floor(100000 + Math.random() * 900000);
+            const userObj = {
+                userId, name, mob, pass, bal: 0, refBonusTotal: 0,
+                referredBy: refBy || "", entries: [], referrals: [], withdrawHistory: []
+            };
+            localStorage.setItem("dkj_device_bound_id", userId);
+            saveUser(userObj);
+
+            if (database && refBy && refBy !== userId) {
+                database.ref("users/" + refBy).once("value", snap => {
+                    const inviter = snap.val();
+                    if (!inviter) return;
+                    const refs = Array.isArray(inviter.referrals) ? inviter.referrals : [];
+                    if (refs.some(r => r.userId === userId)) return;
+                    refs.push({ userId, name, entryAmount: 0, status: "PENDING" });
+                    const newBal = (Number(inviter.bal) || 0) + 10;
+                    const newRefBonus = (Number(inviter.refBonusTotal) || 0) + 10;
+                    database.ref("users/" + refBy).update({ referrals: refs, bal: newBal, refBonusTotal: newRefBonus }).catch(() => {});
                 });
+            }
+            alert(`✅ Account bana! Aapki Login User ID: ${userId}`);
+            closePopup();
+        });
+    }
+
+    function showLogin() {
+        openPopup(`
+            <h2>LOGIN WITH USER ID</h2>
+            <input id="lId" placeholder="User ID (e.g. DKJ123456)">
+            <input id="lPass" type="password" placeholder="Password">
+            <button type="button" id="doLoginBtn" class="btn btn-gold">LOGIN</button>
+        `);
+        document.getElementById("doLoginBtn").addEventListener("click", () => {
+            const uid = document.getElementById("lId").value.trim().toUpperCase();
+            const pass = document.getElementById("lPass").value.trim();
+            if (!uid || !pass) return alert("User ID aur Password daalein.");
+            const boundId = localStorage.getItem("dkj_device_bound_id");
+            if (boundId && boundId !== uid) return alert(`🚫 Ek mobile mein sirf 1 ID (${boundId}) allowed hai.`);
+
+            if (!database) return alert("Database connected nahi hai.");
+            database.ref("users/" + uid).once("value", snap => {
+                const u = snap.val();
+                if (!u || u.pass !== pass) return alert("Galat User ID ya Password.");
+                localStorage.setItem("dkj_device_bound_id", uid);
+                saveUser(u);
+                alert("Login successful!");
+                closePopup();
             });
-            if (total === 0) html += "<p>No entries yet.</p>";
-            document.getElementById('pContent').innerHTML = html;
-            document.getElementById('popup').style.display = 'block';
         });
     }
 
     function joinDraw(amt) {
-        if (!currentUser) return alert("Pehle Login ya Register karein!");
-        let qrUrl = `upi://pay?pa=${ADMIN_UPI}&pn=${encodeURIComponent(ADMIN_NAME)}&am=${amt}&cu=INR`;
-
-        let h = `
-            <h2>🎟️ JOIN MEGA LUCKY DRAW (₹${amt})</h2>
-            <p style="font-size:12px; color:#aaa;">UPI QR Code par <b>₹${amt}</b> pay karein aur niche click karke Ticket + PDF unlock karein:</p>
-            <div style="background:#fff; padding:10px; border-radius:10px; display:inline-block; margin:10px 0;">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrUrl)}" alt="UPI QR Code" style="width:160px; height:160px;">
+        if (!currentUser) return alert("Pehle Login ya Register karein.");
+        if (getCycleDay() > 5) return alert("5 din ki entry window close ho chuki hai. Test/Result cycle chal raha hai.");
+        const qrUrl = `upi://pay?pa=${ADMIN_UPI}&pn=${encodeURIComponent(ADMIN_NAME)}&am=${amt}&cu=INR`;
+        openPopup(`
+            <h2>🎟️ ENTRY POOL ₹${amt}</h2>
+            <div style="background:#fff; padding:10px; border-radius:10px; display:inline-block; margin:8px 0;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrUrl)}" alt="QR" style="width:160px; height:160px;">
             </div>
-            <p style="font-size:12px; color:var(--gold); font-weight:bold; margin:5px 0;">UPI ID: ${ADMIN_UPI} (${ADMIN_NAME})</p>
-            <button type="button" class="btn btn-gold" onclick="submitDrawEntry(${amt})">I HAVE PAID & GET TICKET + PDF</button>
-        `;
-        document.getElementById('pContent').innerHTML = h;
-        document.getElementById('popup').style.display = 'block';
-    }
+            <div style="color:var(--gold); font-weight:bold;">UPI: ${ADMIN_UPI}</div>
+            <button type="button" id="paidBtn" class="btn btn-green">I HAVE PAID & UNLOCK PDF</button>
+        `);
+        document.getElementById("paidBtn").addEventListener("click", () => {
+            const ticket = "TKT-" + amt + "-" + Math.floor(1000 + Math.random() * 9000);
+            currentUser.entries = Array.isArray(currentUser.entries) ? currentUser.entries : [];
+            currentUser.entries.push({ ticket, amount: amt, status: "PAID", date: new Date().toLocaleString() });
+            saveUser(currentUser);
 
-    function submitDrawEntry(amt) {
-        let ticketCode = "DKJ-" + Math.floor(1000 + Math.random() * 9000);
-        let drawData = {
-            ticket: ticketCode,
-            userMob: currentUser.mob,
-            userName: currentUser.name,
-            amount: amt,
-            status: "PAID_PENDING_VERIFY",
-            date: new Date().toLocaleString()
-        };
-
-        if (database) {
-            database.ref('drawEntries/' + currentUser.mob + '/' + Date.now()).set(drawData).catch(err => {
-                console.log("Database Error:", err.message);
-            });
-        }
-
-        let h = `
-            <h2>🎉 Ticket Booked Successfully!</h2>
-            <p style="color:#27ae60; font-weight:bold;">Aapka Ticket Number: ${ticketCode}</p>
-            <p style="font-size:12px; color:#ddd;">Aapki ₹${amt} entry save ho gayi hai. Ab aap apni Study PDF download kar sakte hain:</p>
-            <a href="${DEMO_PDF_LINK}" target="_blank" rel="noopener noreferrer" download class="btn btn-download" style="margin-top:15px;">📥 DOWNLOAD GK & SCIENCE PDF (DEMO)</a>
-        `;
-        document.getElementById('pContent').innerHTML = h;
-    }
-
-    function copyInvite() {
-        if (!currentUser) {
-            alert("Pehle Login ya Register karein taaki aapka refer code ban sake!");
-            return;
-        }
-        let code = currentUser.referCode || "DKJ123";
-        let text = `🔥 DKJ Knowledge Jackpot App join karo aur ghar baithe paise kamao!\nMera Refer Code use karo: ${code}\nApp Link: https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => {
-                alert("📋 Refer Code & Link Copy Ho Gaya! Doston ko share karein.");
-            }).catch(() => { fallbackCopyText(text); });
-        } else {
-            fallbackCopyText(text);
-        }
-    }
-
-    function fallbackCopyText(text) {
-        let textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-            let successful = document.execCommand('copy');
-            if (successful) alert("📋 Refer Code & Link Copy Ho Gaya!");
-            else alert("Copy nahi ho paya. Yeh raha text:\n\n" + text);
-        } catch (err) {
-            alert("Copy error: " + text);
-        }
-        document.body.removeChild(textArea);
-    }
-
-    function openVideoModal() {
-        if (!currentUser) return alert("Pehle Login ya Register karein!");
-        let h = `
-            <div class="channel-header-box">
-                <img src="${channelInfo.profileImg}" class="channel-avatar" onerror="this.src='https://via.placeholder.com/60?text=DKJ'" alt="Channel Logo">
-                <div style="text-align:left;">
-                    <div style="font-weight:bold; font-size:14px; color:#f39c12;">${channelInfo.name}</div>
-                    <div style="font-size:11px; color:#fff; line-height: 1.4; margin-top: 3px;">
-                        🔍 <b>Instructions:</b> YouTube App kholen, hamara channel search karke same thumbnail wali video poori dekhein aur Secret Code prapt karein!
-                    </div>
-                    <a href="${channelInfo.channelUrl}" target="_blank" rel="noopener noreferrer" class="btn-sub">🔴 OPEN YOUTUBE APP</a>
-                </div>
-            </div>
-            <p style="font-size:12px; color:#ccc; margin-bottom:15px; font-weight:bold;">Neeche diye gaye Thumbnails ko dekh kar YouTube par wahi video chalayein aur uska sahi code yahan enter karein:</p>
-        `;
-        ytVideos.forEach(v => {
-            let thumbUrl = `https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg`;
-            h += `
-                <div style="background:#1a1a1a; padding:12px; border-radius:12px; margin-bottom:15px; border:1px solid #333; text-align:center;">
-                    <div style="font-weight:bold; font-size:13px; color:#f39c12; margin-bottom:6px;">${v.title}</div>
-                    <img src="${thumbUrl}" class="yt-thumb-static" alt="YouTube Video Thumbnail">
-                    <div style="color:#27ae60; font-weight:bold; font-size:14px; margin-bottom:8px;">💰 REWARD: +₹${v.reward}</div>
-                    <div style="display:flex; gap:6px;">
-                        <input id="modal_input_${v.id}" placeholder="Enter Secret Code for Video ${v.id}" style="margin:0; padding:10px; font-size:12px; background:#fff; color:#000;">
-                        <button type="button" class="btn btn-gold" onclick="submitVideoCode('${v.id}')" style="margin:0; width:auto; padding:0 15px; font-size:12px;">CLAIM ₹${v.reward}</button>
-                    </div>
-                </div>`;
+            if (database) {
+                database.ref("drawEntries/" + currentUser.userId + "/" + Date.now()).set({
+                    userId: currentUser.userId, userName: currentUser.name, amount: amt, ticket, status: "PAID", date: new Date().toLocaleString()
+                }).catch(() => {});
+                if (currentUser.referredBy) {
+                    database.ref("users/" + currentUser.referredBy).once("value", snap => {
+                        const inv = snap.val();
+                        if (!inv) return;
+                        const refs = Array.isArray(inv.referrals) ? inv.referrals : [];
+                        const updated = refs.map(r => r.userId === currentUser.userId ? Object.assign({}, r, { entryAmount: amt, status: "PAID" }) : r);
+                        database.ref("users/" + currentUser.referredBy).update({ referrals: updated }).catch(() => {});
+                    });
+                }
+            }
+            openPopup(`
+                <h2>🎉 Entry Confirmed!</h2>
+                <p>Ticket: <b>${ticket}</b> (₹${amt})</p>
+                <a href="${DEMO_PDF_LINK}" target="_blank" rel="noopener noreferrer" download class="btn btn-green">📥 DOWNLOAD GK & SCIENCE PDF (DEMO)</a>
+            `);
         });
-        document.getElementById('pContent').innerHTML = h;
-        document.getElementById('popup').style.display = 'block';
     }
 
-    function submitVideoCode(vId) {
-        if (!currentUser) return alert("Pehle Login karein!");
-        const v = ytVideos.find(x => x.id === vId);
-        const inputElem = document.getElementById('modal_input_' + vId);
-        const inputCode = inputElem ? inputElem.value.trim() : "";
-        if (!inputCode) return alert("Secret Code enter karein!");
-        if (inputCode.toUpperCase() !== v.secretCode.toUpperCase()) return alert("Galat Secret Code!");
+    function startMCQTest() {
+        if (!currentUser) return alert("Pehle Login karein.");
+        if (testState.submitted) return alert("Aapka test already submit ho chuka hai.");
+        testState = { active: true, idx: 0, answers: new Array(MCQ_BANK.length).fill(-1), submitted: false };
+        renderQuestion();
+    }
 
-        if (database) {
-            database.ref('users/' + currentUser.mob).once('value', snapshot => {
-                let userVal = snapshot.val() || {};
-                let claimed = userVal.claimedVideos || {};
-                if (claimed[vId]) return alert("Aap is video ka reward pehle hi le chuke hain!");
-                let newBal = (userVal.bal || 0) + v.reward;
-                database.ref('users/' + currentUser.mob).update({
-                    bal: newBal,
-                    [`claimedVideos/${vId}`]: true
-                }).then(() => {
-                    currentUser.bal = newBal;
-                    localStorage.setItem('dkj_user_login', JSON.stringify(currentUser));
-                    updateUI();
-                    alert(`🎉 Badhai ho! ₹${v.reward} Aapke Wallet mein add ho gaye! Total Balance: ₹${newBal}`);
-                    closePopup();
-                }).catch(err => alert("Error updating balance: " + err.message));
-            });
+    function renderQuestion() {
+        const qObj = MCQ_BANK[testState.idx];
+        const saved = testState.answers[testState.idx];
+        const optsHtml = qObj.opts.map((opt, i) => `
+            <label class="option-box">
+                <input type="radio" name="mcqOpt" value="${i}" ${saved === i ? "checked" : ""}> ${opt}
+            </label>
+        `).join("");
+        openPopup(`
+            <h2>📝 Question ${testState.idx + 1} / ${MCQ_BANK.length}</h2>
+            <p style="font-size:12px; color:#f39c12;">Warning: Screen minimize karne par test auto-submit ho jayega.</p>
+            <div style="text-align:left; font-weight:bold; margin:10px 0;">${qObj.q}</div>
+            ${optsHtml}
+            <button type="button" id="saveNextBtn" class="btn btn-gold">${testState.idx === MCQ_BANK.length - 1 ? "SAVE & SUBMIT TEST" : "SAVE & NEXT"}</button>
+        `);
+        document.getElementById("saveNextBtn").addEventListener("click", () => {
+            const checked = document.querySelector('input[name="mcqOpt"]:checked');
+            testState.answers[testState.idx] = checked ? Number(checked.value) : -1;
+            if (testState.idx < MCQ_BANK.length - 1) {
+                testState.idx += 1;
+                renderQuestion();
+            } else {
+                submitMCQTest("COMPLETED");
+            }
+        });
+    }
+
+    function submitMCQTest(reason) {
+        if (!testState.active || testState.submitted) return;
+        testState.active = false;
+        testState.submitted = true;
+        let score = 0;
+        MCQ_BANK.forEach((q, i) => { if (testState.answers[i] === q.ans) score += 1; });
+
+        if (database && currentUser) {
+            database.ref("testSubmissions/" + currentUser.userId).set({
+                userId: currentUser.userId, name: currentUser.name, score, total: MCQ_BANK.length, reason, date: new Date().toLocaleString()
+            }).catch(() => {});
         }
+        openPopup(`
+            <h2>✅ Test Submitted (${reason})</h2>
+            <p style="font-size:20px; color:#27ae60; font-weight:bold;">Score: ${score} / ${MCQ_BANK.length}</p>
+            <p style="font-size:12px; color:#ccc;">Result / Winner announcement schedule ke hisab se dikhega.</p>
+        `);
     }
 
-    function showReg() {
-        document.getElementById('pContent').innerHTML = `
-            <h2>REGISTER NEW ACCOUNT</h2>
-            <input id="rn" placeholder="Full Name">
-            <input id="rm" type="number" placeholder="Mobile Number">
-            <input id="rp" type="password" placeholder="Set Password">
-            <input id="rRef" placeholder="Referral Code (Optional)">
-            <button type="button" class="btn btn-gold" onclick="doReg()">CREATE ACCOUNT NOW</button>`;
-        document.getElementById('popup').style.display = 'block';
-    }
-
-    function doReg() {
-        let n = document.getElementById('rn').value.trim();
-        let m = document.getElementById('rm').value.trim();
-        let p = document.getElementById('rp').value.trim();
-        if (!n || !m || !p) return alert("Kripya Naam, Mobile Number aur Password saari details bharein!");
-        if (m.length < 10) return alert("Kripya sahi 10-digit mobile number daalein!");
-        let cleanName = n.replace(/[^a-zA-Z]/g, "").toLowerCase() || "user";
-        let referCode = cleanName + "_" + Math.floor(1000 + Math.random() * 9000);
-
-        if (database) {
-            database.ref('users/' + m).once('value').then(snapshot => {
-                if (snapshot.exists()) {
-                    alert("Ye mobile number pehle se registered hai! Kripya Login karein.");
-                    return;
-                }
-                database.ref('users/' + m).set({
-                    name: n, mob: m, pass: p, bal: 0, referCode: referCode, createdAt: Date.now()
-                }).then(() => {
-                    currentUser = { name: n, mob: m, bal: 0, referCode: referCode };
-                    localStorage.setItem('dkj_user_login', JSON.stringify(currentUser));
-                    updateUI();
-                    alert("✅ Account Successfully Created! Aapka Refer Code: " + referCode);
-                    closePopup();
-                }).catch(error => alert("Registration Failed: " + error.message));
-            }).catch(error => alert("Database Error: " + error.message));
-        }
-    }
-
-    function showLogin() {
-        document.getElementById('pContent').innerHTML = `
-            <h2>LOGIN ACCOUNT</h2>
-            <input id="lm" type="number" placeholder="Mobile Number">
-            <input id="lp" type="password" placeholder="Password">
-            <button type="button" class="btn btn-gold" onclick="doLogin()">LOGIN NOW</button>`;
-        document.getElementById('popup').style.display = 'block';
-    }
-
-    function doLogin() {
-        let m = document.getElementById('lm').value.trim();
-        let p = document.getElementById('lp').value.trim();
-        if (!m || !p) return alert("Mobile number aur Password daalein!");
-        if (database) {
-            database.ref('users/' + m).once('value').then(s => {
-                let u = s.val();
-                if (u && u.pass == p) {
-                    currentUser = u;
-                    localStorage.setItem('dkj_user_login', JSON.stringify(u));
-                    updateUI();
-                    alert("Login Successful!");
-                    closePopup();
-                } else {
-                    alert("Wrong Mobile Number or Password!");
-                }
-            });
-        }
-    }
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && testState.active && !testState.submitted) submitMCQTest("AUTO_MINIMIZED");
+    });
+    window.addEventListener("blur", () => {
+        if (testState.active && !testState.submitted) submitMCQTest("AUTO_BLUR");
+    });
 
     function showWithdrawForm() {
-        if (!currentUser) return alert("Pehle Login Karein!");
-        let currentBal = currentUser.bal || 0;
-        if (currentBal < 200) return alert("Minimum withdrawal limit ₹200 hai! Aapka Balance ₹" + currentBal + " hai.");
-        document.getElementById('pContent').innerHTML = `
-            <h2>WITHDRAW MONEY</h2>
-            <p style="color:#27ae60; font-weight:bold; font-size:16px;">Available Balance: ₹${currentBal}</p>
-            <input id="wAmt" type="number" placeholder="Enter Amount (Min ₹200)" value="${currentBal}">
+        if (!currentUser) return alert("Pehle Login karein.");
+        const bal = Number(currentUser.bal) || 0;
+        if (bal < 500) return alert(`Minimum withdrawal ₹500 hai. Aapka balance ₹${bal} hai.`);
+        openPopup(`
+            <h2>💸 WITHDRAW REQUEST</h2>
+            <p style="color:#27ae60; font-weight:bold;">Available: ₹${bal} | Limit: ₹500 – ₹21,000</p>
+            <input id="wAmt" type="number" placeholder="Amount (500 to 21000)">
             <input id="wName" placeholder="Account Holder Name">
-            <input id="wBank" placeholder="Bank Name / UPI App">
-            <input id="wAcc" placeholder="Account No. / UPI ID">
-            <input id="wIFSC" placeholder="IFSC Code (Bank ke liye)">
-            <button type="button" class="btn btn-gold" onclick="doWithdraw()">SUBMIT WITHDRAWAL REQUEST</button>`;
-        document.getElementById('popup').style.display = 'block';
-    }
+            <input id="wAcc" placeholder="Account Number">
+            <input id="wBank" placeholder="Bank Name">
+            <input id="wIfsc" placeholder="IFSC Code">
+            <button type="button" id="doWithdrawBtn" class="btn btn-green">SEND REQUEST</button>
+        `);
+        document.getElementById("doWithdrawBtn").addEventListener("click", () => {
+            const amt = Number(document.getElementById("wAmt").value);
+            const accName = document.getElementById("wName").value.trim();
+            const accNo = document.getElementById("wAcc").value.trim();
+            const bankName = document.getElementById("wBank").value.trim();
+            const ifsc = document.getElementById("wIfsc").value.trim().toUpperCase();
+            if (!amt || amt < 500 || amt > 21000) return alert("Amount ₹500 se ₹21,000 ke beech hona chahiye.");
+            if (amt > (Number(currentUser.bal) || 0)) return alert("Balance kam hai.");
+            if (!accName || !accNo || !bankName || !ifsc) return alert("Saari bank details bharein.");
 
-    function doWithdraw() {
-        let reqAmt = parseInt(document.getElementById('wAmt').value, 10);
-        let name = document.getElementById('wName').value.trim();
-        let bank = document.getElementById('wBank').value.trim();
-        let acc = document.getElementById('wAcc').value.trim();
-        let ifsc = document.getElementById('wIFSC').value.trim() || 'N/A';
+            const reqObj = { id: "W" + Date.now(), userId: currentUser.userId, name: currentUser.name, amt, accName, accNo, bankName, ifsc, status: "SENT", date: new Date().toLocaleString() };
+            currentUser.bal = Number(currentUser.bal) - amt;
+            currentUser.withdrawHistory = Array.isArray(currentUser.withdrawHistory) ? currentUser.withdrawHistory : [];
+            currentUser.withdrawHistory.unshift(reqObj);
+            saveUser(currentUser);
 
-        if (!reqAmt || reqAmt < 200) return alert("Minimum Withdrawal ₹200 hona chahiye!");
-        if (reqAmt > (currentUser.bal || 0)) return alert("Aapka Wallet Balance kam hai!");
-        if (!name || !bank || !acc) return alert("Kripya saari bank/UPI details bharein!");
-
-        let newBal = currentUser.bal - reqAmt;
-        let withdrawId = 'W_' + Date.now();
-        let withdrawData = {
-            id: withdrawId, userMob: currentUser.mob, userName: currentUser.name, amt: reqAmt,
-            accName: name, bankName: bank, accNo: acc, ifsc: ifsc, status: 'PENDING', date: new Date().toLocaleString()
-        };
-
-        if (database) {
-            database.ref('users/' + currentUser.mob).update({ bal: newBal });
-            database.ref('pendingWithdrawals/' + withdrawId).set(withdrawData).then(() => {
-                currentUser.bal = newBal;
-                localStorage.setItem('dkj_user_login', JSON.stringify(currentUser));
-                updateUI();
-                alert("✅ Withdrawal Request Success! Status 'PENDING' hai.");
-                closePopup();
-            });
-        }
+            if (database) database.ref("withdrawals/" + reqObj.id).set(reqObj).catch(() => {});
+            if (TELEGRAM_WEBHOOK_URL) {
+                fetch(TELEGRAM_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reqObj) }).catch(() => {});
+            }
+            alert("✅ Withdrawal request bhej di gayi hai!");
+            closePopup();
+        });
     }
 
     function showProfile() {
-        if (!currentUser) return alert("Login First!");
-        const code = currentUser.referCode || 'N/A';
-        let h = `<h2>👤 MY PROFILE</h2>
-                 <p><b>Name:</b> ${currentUser.name}</p>
-                 <p><b>Mobile:</b> ${currentUser.mob}</p>
-                 <p><b>Balance:</b> ₹${currentUser.bal || 0}</p>
-                 <p><b>Refer Code:</b> <span style="color:var(--gold);">${code}</span></p>
-                 <button type="button" class="btn btn-dark" onclick="logout()" style="margin-top:15px;">LOGOUT</button>`;
-        document.getElementById('pContent').innerHTML = h;
-        document.getElementById('popup').style.display = 'block';
+        if (!currentUser) return alert("Pehle Login karein.");
+        const refs = Array.isArray(currentUser.referrals) ? currentUser.referrals : [];
+        const renderGroup = (amt) => {
+            const list = refs.filter(r => Number(r.entryAmount) === amt);
+            if (!list.length) return `<div style="font-size:12px; color:#aaa;">Koi user nahi.</div>`;
+            return list.map(r => `<div class="list-item">${r.name} (${r.userId}) — <span class="pill">${r.status || "PENDING"}</span></div>`).join("");
+        };
+        const pendingRefs = refs.filter(r => !r.entryAmount || Number(r.entryAmount) === 0);
+        const wHist = Array.isArray(currentUser.withdrawHistory) ? currentUser.withdrawHistory : [];
+        const totalWithdrawn = wHist.reduce((s, x) => s + (Number(x.amt) || 0), 0);
+
+        openPopup(`
+            <h2>👤 MY PROFILE</h2>
+            <div class="list-item"><b>Name:</b> ${currentUser.name} | <b>User ID:</b> ${currentUser.userId}<br><b>Total Withdrawn:</b> ₹${totalWithdrawn}</div>
+            <h3>Referrals — ₹100 Entry</h3>${renderGroup(100)}
+            <h3>Referrals — ₹200 Entry</h3>${renderGroup(200)}
+            <h3>Referrals — ₹500 Entry (Red Envelope)</h3>${renderGroup(500)}
+            <h3>Pending Referrals (No Entry Yet)</h3>
+            ${pendingRefs.length ? pendingRefs.map(r => `<div class="list-item">${r.name} (${r.userId}) — <span class="pill">PENDING</span></div>`).join("") : `<div style="font-size:12px; color:#aaa;">Koi pending nahi.</div>`}
+            <h3>Withdrawal History</h3>
+            ${wHist.length ? wHist.map(w => `<div class="list-item">₹${w.amt} | ${w.bankName} (${w.accNo}) | ${w.date}</div>`).join("") : `<div style="font-size:12px; color:#aaa;">Abhi koi withdrawal nahi.</div>`}
+        `);
     }
 
-    function logout() {
-        localStorage.removeItem('dkj_user_login');
-        location.reload();
+    function openAdminPanel() {
+        const pass = prompt("Admin Password:");
+        if (pass !== "12345") { if (pass !== null) alert("Wrong password!"); return; }
+        openPopup(`
+            <h2>👑 ADMIN DASHBOARD</h2>
+            <input id="admUid" placeholder="Target User ID (e.g. DKJ123456)">
+            <input id="admAddAmt" type="number" placeholder="Add Wallet Amount (₹)">
+            <button type="button" id="admAddBtn" class="btn btn-green">ADD MONEY TO WALLET</button>
+            <hr style="margin:14px 0; border-color:#444;">
+            <input id="admWinId" placeholder="Winner User ID">
+            <input id="admWinName" placeholder="Winner Name">
+            <button type="button" id="admWinBtn" class="btn btn-gold">ANNOUNCE WINNER (CONGRATS BANNER)</button>
+        `);
+        document.getElementById("admAddBtn").addEventListener("click", () => {
+            const uid = document.getElementById("admUid").value.trim().toUpperCase();
+            const addAmt = Number(document.getElementById("admAddAmt").value);
+            if (!uid || !addAmt || !database) return alert("User ID aur valid amount daalein.");
+            database.ref("users/" + uid).once("value", snap => {
+                const u = snap.val();
+                if (!u) return alert("User nahi mila.");
+                const newBal = (Number(u.bal) || 0) + addAmt;
+                database.ref("users/" + uid).update({ bal: newBal }).then(() => {
+                    if (currentUser && currentUser.userId === uid) saveUser(Object.assign({}, currentUser, { bal: newBal }));
+                    alert(`✅ ₹${addAmt} add ho gaya. New balance: ₹${newBal}`);
+                });
+            });
+        });
+        document.getElementById("admWinBtn").addEventListener("click", () => {
+            const winnerUserId = document.getElementById("admWinId").value.trim().toUpperCase();
+            const winnerName = document.getElementById("admWinName").value.trim();
+            if (!winnerUserId || !database) return alert("Winner User ID daalein.");
+            database.ref("announcement").set({ winnerUserId, winnerName, updatedAt: Date.now() }).then(() => {
+                alert("✅ Winner announce ho gaya!");
+                updateUI();
+            });
+        });
     }
 
     function showWinners() {
-        let h = "<h2>🏆 TOP WINNERS (MIN ₹200)</h2>";
-        demoWinners.forEach(w => {
-            h += `<div class="list-item"><span style="float:right; color:var(--green); font-weight:bold;">₹${w.prize}</span><b>${w.name}</b><br><small>Mob: ${w.mob} | Ticket: ${w.code}</small></div>`;
+        openPopup(`
+            <h2>🏆 TOP WINNERS</h2>
+            <div class="list-item"><b>Rahul Sharma</b> — ₹5,000 (DKJ-4821)</div>
+            <div class="list-item"><b>Sumit Kumar</b> — ₹2,000 (DKJ-1029)</div>
+        `);
+    }
+
+    function showTC() {
+        openPopup(`
+            <h2>📄 TERMS & CONDITIONS</h2>
+            <div class="list-item">1. Ek mobile device par sirf 1 User ID allowed hai.</div>
+            <div class="list-item">2. Entry fee non-refundable hai; 5 din entry, 6th din test, 7th din result.</div>
+            <div class="list-item">3. Test ke dauran minimize/switch karne par auto-submit hoga.</div>
+            <div class="list-item">4. Har refer par ₹10; Red Envelope (₹2K/₹5K) sirf 20/50 paid ₹500 referrals par.</div>
+            <div class="list-item">5. Withdrawal limit ₹500 minimum aur ₹21,000 maximum hai.</div>
+        `);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        updateUI();
+        document.getElementById("adminTitleBtn").addEventListener("click", openAdminPanel);
+        document.getElementById("startTestBtn").addEventListener("click", startMCQTest);
+        document.getElementById("withdrawBtn").addEventListener("click", showWithdrawForm);
+        document.getElementById("regBtn").addEventListener("click", showReg);
+        document.getElementById("loginBtn").addEventListener("click", showLogin);
+        document.getElementById("profileBtn").addEventListener("click", showProfile);
+        document.getElementById("winnersBtn").addEventListener("click", showWinners);
+        document.getElementById("tcBtn").addEventListener("click", showTC);
+        document.getElementById("closePopupBtn").addEventListener("click", closePopup);
+        document.getElementById("copyInviteBtn").addEventListener("click", () => {
+            if (!currentUser) return alert("Pehle Login karein.");
+            const link = `${location.origin}${location.pathname}?ref=${encodeURIComponent(currentUser.userId)}`;
+            navigator.clipboard?.writeText(link).then(() => alert("📋 Refer link copy ho gaya!")).catch(() => alert(link));
         });
-        document.getElementById('pContent').innerHTML = h;
-        document.getElementById('popup').style.display = 'block';
-    }
-
-    function updateUI() {
-        if (currentUser) {
-            const uHi = document.getElementById('uHi');
-            const vBal = document.getElementById('vBal');
-            const code = currentUser.referCode || 'N/A';
-            if (uHi) uHi.innerText = "Hi, " + currentUser.name + " (Code: " + code + ")";
-            if (vBal) vBal.innerText = "₹" + (currentUser.bal || 0);
-        }
-    }
-
-    window.onload = function() { updateUI(); };
+        document.querySelectorAll(".join-draw-btn").forEach(btn => {
+            btn.addEventListener("click", () => joinDraw(Number(btn.dataset.amt)));
+        });
+        const urlRef = new URLSearchParams(location.search).get("ref");
+        if (urlRef) sessionStorage.setItem("dkj_pending_ref", urlRef.toUpperCase());
+    });
 </script>
 </body>
 </html>
