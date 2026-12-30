@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>DKJ KNOWLEDGE JACKPOT - QUIZ, PDF & REWARDS</title>
+    <title>DKJ KNOWLEDGE JACKPOT - WATCH, QUIZ & EARN</title>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <style>
@@ -16,6 +16,8 @@
         .card, .vip-earn-box { background: #fff; margin: 14px; padding: 16px; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; border: 1px solid #e1e8ed; }
         .vip-earn-box { background: linear-gradient(135deg, #fff, #fff9e6); border: 3px solid var(--gold); position: relative; overflow: hidden; }
         .vip-badge { position: absolute; top: 0; right: 0; background: var(--red); color: #fff; padding: 4px 14px; font-size: 11px; font-weight: bold; border-bottom-left-radius: 12px; }
+        .vip-title { font-size: 19px; font-weight: 900; color: #2c3e50; margin-bottom: 6px; }
+        .vip-sub { font-size: 12px; color: #555; margin-bottom: 12px; font-weight: 600; }
         .bal-text { font-size: 36px; color: var(--green); font-weight: 800; margin: 6px 0; }
         .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 9px; display: block; text-decoration: none; text-align: center; font-size: 14px; }
         .btn:active { transform: scale(0.98); }
@@ -30,9 +32,13 @@
         .result-banner { margin: 12px 14px; padding: 14px; border-radius: 14px; font-weight: bold; text-align: center; display: none; }
         .result-win { background: #eafaf1; color: #1e8449; border: 2px solid #27ae60; }
         .result-lose { background: #fdedec; color: #922b21; border: 2px solid #e74c3c; }
+        .channel-header-box { background: #111; padding: 12px; border-radius: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--gold); }
+        .channel-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+        .yt-thumb-static { width: 100%; height: 155px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; border: 2px solid #f39c12; pointer-events: none; }
+        .btn-sub { background: #fff; color: #ff0000; font-weight: bold; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 11px; display: inline-block; margin-top: 5px; }
         #popup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 9999; color: #fff; padding: 16px; text-align: left; overflow-y: auto; }
         .popup-inner { max-width: 640px; margin: 0 auto; text-align: center; }
-        input, select { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #ccc; font-weight: bold; color: #000; }
+        input { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #ccc; font-weight: bold; color: #000; }
         .list-item { background: #222; padding: 11px; border-radius: 8px; margin-bottom: 8px; text-align: left; border-left: 4px solid var(--gold); font-size: 13px; }
         .option-box { display: block; text-align: left; background: #1e272e; color: #fff; padding: 11px; border-radius: 8px; margin: 7px 0; border: 1px solid #485460; cursor: pointer; }
         .option-box input { width: auto; margin-right: 8px; }
@@ -41,7 +47,7 @@
 </head>
 <body>
 
-<div class="marquee-box"><marquee>🔥 5 Din Entry • 6th Din MCQ Test (No Minimize!) • 7th Din Result • 20 Paid ₹500 Refer = ₹2000 Red Envelope • 50 Paid ₹500 Refer = ₹5000 Red Envelope 🔥</marquee></div>
+<div class="marquee-box"><marquee>🔥 YouTube Video Dekho & Paise Kamao • 5 Din Entry • 6th Din MCQ Test • 7th Din Result • 20 Paid ₹500 Refer = ₹2K Red Envelope • 50 Paid ₹500 Refer = ₹5K Red Envelope 🔥</marquee></div>
 
 <div class="header">
     <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="download-btn-header" download>⬇️ App</a>
@@ -63,11 +69,20 @@
     <button type="button" id="claimPotliBtn" class="btn btn-gold" style="width:auto; margin:0; padding:10px 14px; white-space:nowrap;">CLAIM NOW</button>
 </div>
 
+<!-- PURANA YOUTUBE VIDEO DEKHO & PAISE KAMAO SECTION -->
 <div class="vip-earn-box">
-    <div class="vip-badge">MCQ + PDF 🔥</div>
-    <div style="font-size:19px; font-weight:900; color:#2c3e50;">📝 10-QUESTION GK & SCIENCE TEST</div>
-    <div style="font-size:12px; color:#555; margin:6px 0 12px;">Test ke dauran screen minimize karne par test automatically submit ho jayega.</div>
-    <button type="button" id="startTestBtn" class="btn btn-gold">▶ START 10-Q MCQ TEST</button>
+    <div class="vip-badge">HOT DEAL 🔥</div>
+    <div class="vip-title">📺 YOUTUBE VIDEO TASK & REWARDS 💰</div>
+    <div class="vip-sub">YouTube App mein hamara channel search karein, niche diye gaye thumbnail wali video ko dekhein aur secret code dalkar paise kamayein!</div>
+    <button type="button" id="openVideoBtn" class="btn btn-gold">▶ VIEW VIDEO THUMBNAILS & REWARDS</button>
+</div>
+
+<!-- 10-QUESTION MCQ TEST SECTION -->
+<div class="vip-earn-box" style="border-color:#2980b9; background:linear-gradient(135deg,#fff,#eaf2f8);">
+    <div class="vip-badge" style="background:#2980b9;">10-Q TEST</div>
+    <div class="vip-title">📝 10-QUESTION GK & SCIENCE TEST</div>
+    <div class="vip-sub">Test ke dauran screen minimize karne par test automatically submit ho jayega.</div>
+    <button type="button" id="startTestBtn" class="btn" style="background:#2980b9; color:#fff;">▶ START 10-Q MCQ TEST</button>
 </div>
 
 <div class="card">
@@ -77,34 +92,36 @@
     <button type="button" id="withdrawBtn" class="btn btn-dark">WITHDRAW MONEY (₹500 – ₹21,000)</button>
 </div>
 
-<div style="padding:0 14px;"><h3 style="margin:8px 0 4px; font-size:15px;">🎟️ ENTRY POOLS (5-DAY ENTRY WINDOW)</h3></div>
+<!-- PURANE NAAM: MEGA POOL, SILVER, GOLD -->
+<div style="padding:0 14px;"><h3 style="margin:8px 0 4px; font-size:15px;">🎟️ LUCKY DRAW TOURNAMENTS</h3></div>
 <div class="scroll-box">
     <div class="draw-box" style="border-color:var(--gold); background:#fff9e6;">
-        <h3 style="margin:4px 0; color:#d35400;">POOL A</h3>
+        <h3 style="margin:4px 0; color:#d35400;">MEGA POOL</h3>
         <h2 style="margin:4px 0; color:#27ae60;">₹100</h2>
-        <div style="font-size:10px; color:#666;">PDF + Quiz Entry</div>
-        <button type="button" class="btn btn-gold join-draw-btn" data-amt="100">JOIN ₹100</button>
+        <div style="font-size:10px; color:#666;">Ticket Entry: ₹100</div>
+        <button type="button" class="btn btn-gold join-draw-btn" data-amt="100">JOIN NOW</button>
     </div>
     <div class="draw-box" style="border-color:#2980b9; background:#eaf2f8;">
-        <h3 style="margin:4px 0; color:#2980b9;">POOL B</h3>
+        <h3 style="margin:4px 0; color:#2980b9;">SILVER</h3>
         <h2 style="margin:4px 0; color:#27ae60;">₹200</h2>
-        <div style="font-size:10px; color:#666;">PDF + Quiz Entry</div>
-        <button type="button" class="btn join-draw-btn" data-amt="200" style="background:#2980b9; color:#fff;">JOIN ₹200</button>
+        <div style="font-size:10px; color:#666;">Ticket Entry: ₹200</div>
+        <button type="button" class="btn join-draw-btn" data-amt="200" style="background:#2980b9; color:#fff;">JOIN NOW</button>
     </div>
     <div class="draw-box" style="border-color:#8e44ad; background:#f4ecf7;">
-        <h3 style="margin:4px 0; color:#8e44ad;">RED ENV POOL</h3>
+        <h3 style="margin:4px 0; color:#8e44ad;">GOLD</h3>
         <h2 style="margin:4px 0; color:#27ae60;">₹500</h2>
-        <div style="font-size:10px; color:#666;">Counts for 20/50 Refer</div>
-        <button type="button" class="btn join-draw-btn" data-amt="500" style="background:#8e44ad; color:#fff;">JOIN ₹500</button>
+        <div style="font-size:10px; color:#666;">Red Envelope Pool</div>
+        <button type="button" class="btn join-draw-btn" data-amt="500" style="background:#8e44ad; color:#fff;">JOIN NOW</button>
     </div>
 </div>
 
 <div class="card">
-    <div style="font-size:12px; font-weight:bold; color:#444;">REFER & EARN: ₹10 PER REFER + ₹500 ENTRY RED ENVELOPE (20→₹2K, 50→₹5K)</div>
+    <div style="font-size:12px; font-weight:bold; color:#444;">REFER & EARN: ₹10 PER REFER + GOLD (₹500) RED ENVELOPE (20→₹2K, 50→₹5K)</div>
     <button type="button" id="copyInviteBtn" class="btn btn-gold">📋 COPY REFER CODE & LINK</button>
 </div>
 
 <div style="padding:10px;">
+    <a href="https://drive.google.com/uc?export=download&id=14Tw_ikt_C-3ugiR0K19_7aXoyeY2d_cp" class="btn btn-green" download>📲 DOWNLOAD OFFICIAL APK APP</a>
     <button type="button" id="regBtn" class="btn btn-gold">➕ CREATE ACCOUNT (GET USER ID)</button>
     <button type="button" id="loginBtn" class="btn btn-dark">🔑 LOGIN WITH USER ID</button>
     <button type="button" id="profileBtn" class="btn btn-dark">👤 PROFILE, REFERRALS (100/200/500) & WITHDRAW HISTORY</button>
@@ -146,6 +163,20 @@
         }
     } catch (e) { console.error("Firebase init:", e); }
 
+    const channelInfo = {
+        name: "DKJ KNOWLEDGE JACKPOT",
+        profileImg: "https://via.placeholder.com/60?text=DKJ",
+        channelUrl: "https://www.youtube.com/@dkj_knowledge_jackpot"
+    };
+
+    const ytVideos = [
+        { id: "v1", title: "Video 1: Basic Knowledge Challenge", ytId: "HZXhp5GoXig", reward: 5, secretCode: "DKJ101" },
+        { id: "v2", title: "Video 2: Mega Jackpot Winning Tricks", ytId: "3JZ_D3ELwOQ", reward: 10, secretCode: "DKJ202" },
+        { id: "v3", title: "Video 3: Daily Quiz Bonus Video", ytId: "L_LUpnjgPso", reward: 5, secretCode: "DKJ303" },
+        { id: "v4", title: "Video 4: Special Reward Video", ytId: "fJ9rUzIMcZQ", reward: 5, secretCode: "DKJ404" },
+        { id: "v5", title: "Video 5: Mega Giveaway Code", ytId: "kJQP7kiw5Fk", reward: 10, secretCode: "DKJ505" }
+    ];
+
     const MCQ_BANK = [
         { q: "Bharat ka rashtriya pakshi kaun sa hai?", opts: ["Mor", "Tota", "Kabutar", "Baaz"], ans: 0 },
         { q: "Surya ke sabse nazdeek kaun sa grah hai?", opts: ["Mangal", "Budh", "Shani", "Prithvi"], ans: 1 },
@@ -168,7 +199,7 @@
         let start = Number(localStorage.getItem(CYCLE_START_KEY));
         if (!start) { start = Date.now(); localStorage.setItem(CYCLE_START_KEY, String(start)); }
         const days = Math.floor((Date.now() - start) / 86400000) + 1;
-        return ((days - 1) % 7) + 1; // 1-5 Entry, 6 Test, 7 Result
+        return ((days - 1) % 7) + 1;
     }
 
     function openPopup(html) {
@@ -252,11 +283,61 @@
         }
         const count500 = getPaid500Count(currentUser);
         const refBonus = Number(currentUser.refBonusTotal) || 0;
-        document.getElementById("uHi").innerText = `Hi, ${currentUser.name} | ID: ${currentUser.userId}`;
+        document.getElementById("uHi").innerText = `Hi, ${currentUser.name} | ID: ${currentUser.userId || "N/A"}`;
         document.getElementById("vBal").innerText = "₹" + (Number(currentUser.bal) || 0);
         document.getElementById("refStats").innerText = `Paid ₹500 Referrals: ${count500} | Total Ref Bonus: ₹${refBonus}`;
         checkRedEnvelope(currentUser);
         syncWinnerAnnouncement(currentUser);
+    }
+
+    // PURANA YOUTUBE VIDEO MODAL + SECRET CODE CLAIM
+    function openVideoModal() {
+        if (!currentUser) return alert("Pehle Login ya Register karein!");
+        let h = `
+            <div class="channel-header-box">
+                <img src="${channelInfo.profileImg}" class="channel-avatar" onerror="this.src='https://via.placeholder.com/60?text=DKJ'" alt="Logo">
+                <div style="text-align:left;">
+                    <div style="font-weight:bold; font-size:14px; color:#f39c12;">${channelInfo.name}</div>
+                    <div style="font-size:11px; color:#fff; margin-top:3px;">YouTube par channel search karke same thumbnail wali video dekhein aur secret code dalein!</div>
+                    <a href="${channelInfo.channelUrl}" target="_blank" rel="noopener noreferrer" class="btn-sub">🔴 OPEN YOUTUBE APP</a>
+                </div>
+            </div>
+        `;
+        ytVideos.forEach(v => {
+            const thumbUrl = `https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg`;
+            h += `
+                <div style="background:#1a1a1a; padding:12px; border-radius:12px; margin-bottom:14px; border:1px solid #333; text-align:center;">
+                    <div style="font-weight:bold; font-size:13px; color:#f39c12; margin-bottom:6px;">${v.title}</div>
+                    <img src="${thumbUrl}" class="yt-thumb-static" alt="Thumbnail">
+                    <div style="color:#27ae60; font-weight:bold; font-size:14px; margin-bottom:8px;">💰 REWARD: +₹${v.reward}</div>
+                    <div style="display:flex; gap:6px;">
+                        <input id="modal_input_${v.id}" placeholder="Enter Secret Code" style="margin:0; padding:10px; font-size:12px; background:#fff; color:#000;">
+                        <button type="button" class="btn btn-gold claim-video-btn" data-vid="${v.id}" style="margin:0; width:auto; padding:0 15px; font-size:12px;">CLAIM ₹${v.reward}</button>
+                    </div>
+                </div>`;
+        });
+        openPopup(h);
+        document.querySelectorAll(".claim-video-btn").forEach(btn => {
+            btn.addEventListener("click", () => submitVideoCode(btn.dataset.vid));
+        });
+    }
+
+    function submitVideoCode(vId) {
+        if (!currentUser) return alert("Pehle Login karein!");
+        const v = ytVideos.find(x => x.id === vId);
+        const inputElem = document.getElementById("modal_input_" + vId);
+        const inputCode = inputElem ? inputElem.value.trim() : "";
+        if (!inputCode) return alert("Secret Code enter karein!");
+        if (inputCode.toUpperCase() !== v.secretCode.toUpperCase()) return alert("Galat Secret Code!");
+
+        const claimed = currentUser.claimedVideos || {};
+        if (claimed[vId]) return alert("Aap is video ka reward pehle hi le chuke hain!");
+        currentUser.bal = (Number(currentUser.bal) || 0) + v.reward;
+        claimed[vId] = true;
+        currentUser.claimedVideos = claimed;
+        saveUser(currentUser);
+        alert(`🎉 Badhai ho! ₹${v.reward} Aapke Wallet mein add ho gaye!`);
+        closePopup();
     }
 
     function showReg() {
@@ -282,7 +363,7 @@
             const userId = "DKJ" + Math.floor(100000 + Math.random() * 900000);
             const userObj = {
                 userId, name, mob, pass, bal: 0, refBonusTotal: 0,
-                referredBy: refBy || "", entries: [], referrals: [], withdrawHistory: []
+                referredBy: refBy || "", entries: [], referrals: [], withdrawHistory: [], claimedVideos: {}
             };
             localStorage.setItem("dkj_device_bound_id", userId);
             saveUser(userObj);
@@ -317,7 +398,6 @@
             if (!uid || !pass) return alert("User ID aur Password daalein.");
             const boundId = localStorage.getItem("dkj_device_bound_id");
             if (boundId && boundId !== uid) return alert(`🚫 Ek mobile mein sirf 1 ID (${boundId}) allowed hai.`);
-
             if (!database) return alert("Database connected nahi hai.");
             database.ref("users/" + uid).once("value", snap => {
                 const u = snap.val();
@@ -334,8 +414,9 @@
         if (!currentUser) return alert("Pehle Login ya Register karein.");
         if (getCycleDay() > 5) return alert("5 din ki entry window close ho chuki hai. Test/Result cycle chal raha hai.");
         const qrUrl = `upi://pay?pa=${ADMIN_UPI}&pn=${encodeURIComponent(ADMIN_NAME)}&am=${amt}&cu=INR`;
+        const poolName = amt === 100 ? "MEGA POOL" : (amt === 200 ? "SILVER" : "GOLD");
         openPopup(`
-            <h2>🎟️ ENTRY POOL ₹${amt}</h2>
+            <h2>🎟️ ${poolName} (₹${amt})</h2>
             <div style="background:#fff; padding:10px; border-radius:10px; display:inline-block; margin:8px 0;">
                 <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrUrl)}" alt="QR" style="width:160px; height:160px;">
             </div>
@@ -364,7 +445,7 @@
             }
             openPopup(`
                 <h2>🎉 Entry Confirmed!</h2>
-                <p>Ticket: <b>${ticket}</b> (₹${amt})</p>
+                <p>Ticket: <b>${ticket}</b> (${poolName} ₹${amt})</p>
                 <a href="${DEMO_PDF_LINK}" target="_blank" rel="noopener noreferrer" download class="btn btn-green">📥 DOWNLOAD GK & SCIENCE PDF (DEMO)</a>
             `);
         });
@@ -395,12 +476,8 @@
         document.getElementById("saveNextBtn").addEventListener("click", () => {
             const checked = document.querySelector('input[name="mcqOpt"]:checked');
             testState.answers[testState.idx] = checked ? Number(checked.value) : -1;
-            if (testState.idx < MCQ_BANK.length - 1) {
-                testState.idx += 1;
-                renderQuestion();
-            } else {
-                submitMCQTest("COMPLETED");
-            }
+            if (testState.idx < MCQ_BANK.length - 1) { testState.idx += 1; renderQuestion(); }
+            else submitMCQTest("COMPLETED");
         });
     }
 
@@ -410,7 +487,6 @@
         testState.submitted = true;
         let score = 0;
         MCQ_BANK.forEach((q, i) => { if (testState.answers[i] === q.ans) score += 1; });
-
         if (database && currentUser) {
             database.ref("testSubmissions/" + currentUser.userId).set({
                 userId: currentUser.userId, name: currentUser.name, score, total: MCQ_BANK.length, reason, date: new Date().toLocaleString()
@@ -419,7 +495,6 @@
         openPopup(`
             <h2>✅ Test Submitted (${reason})</h2>
             <p style="font-size:20px; color:#27ae60; font-weight:bold;">Score: ${score} / ${MCQ_BANK.length}</p>
-            <p style="font-size:12px; color:#ccc;">Result / Winner announcement schedule ke hisab se dikhega.</p>
         `);
     }
 
@@ -484,9 +559,9 @@
         openPopup(`
             <h2>👤 MY PROFILE</h2>
             <div class="list-item"><b>Name:</b> ${currentUser.name} | <b>User ID:</b> ${currentUser.userId}<br><b>Total Withdrawn:</b> ₹${totalWithdrawn}</div>
-            <h3>Referrals — ₹100 Entry</h3>${renderGroup(100)}
-            <h3>Referrals — ₹200 Entry</h3>${renderGroup(200)}
-            <h3>Referrals — ₹500 Entry (Red Envelope)</h3>${renderGroup(500)}
+            <h3>Referrals — MEGA POOL (₹100)</h3>${renderGroup(100)}
+            <h3>Referrals — SILVER (₹200)</h3>${renderGroup(200)}
+            <h3>Referrals — GOLD (₹500 - Red Envelope)</h3>${renderGroup(500)}
             <h3>Pending Referrals (No Entry Yet)</h3>
             ${pendingRefs.length ? pendingRefs.map(r => `<div class="list-item">${r.name} (${r.userId}) — <span class="pill">PENDING</span></div>`).join("") : `<div style="font-size:12px; color:#aaa;">Koi pending nahi.</div>`}
             <h3>Withdrawal History</h3>
@@ -554,6 +629,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         updateUI();
         document.getElementById("adminTitleBtn").addEventListener("click", openAdminPanel);
+        document.getElementById("openVideoBtn").addEventListener("click", openVideoModal);
         document.getElementById("startTestBtn").addEventListener("click", startMCQTest);
         document.getElementById("withdrawBtn").addEventListener("click", showWithdrawForm);
         document.getElementById("regBtn").addEventListener("click", showReg);
@@ -570,8 +646,6 @@
         document.querySelectorAll(".join-draw-btn").forEach(btn => {
             btn.addEventListener("click", () => joinDraw(Number(btn.dataset.amt)));
         });
-        const urlRef = new URLSearchParams(location.search).get("ref");
-        if (urlRef) sessionStorage.setItem("dkj_pending_ref", urlRef.toUpperCase());
     });
 </script>
 </body>
