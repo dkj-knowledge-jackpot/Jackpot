@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DKJ KNOWLEDGE JACKPOT - WATCH & EARN</title>
     <!-- Firebase Scripts -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -11,7 +11,7 @@
     <style>
         :root { --gold: #f39c12; --dark: #0f2027; --tg-blue: #0088cc; --green: #27ae60; --red: #e74c3c; }
         * { box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; margin: 0; padding-bottom: 90px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; margin: 0; padding-top: env(safe-area-inset-top, 28px); padding-bottom: 90px; }
         
         .header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: var(--gold); padding: 15px; text-align: center; border-bottom: 3px solid var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; }
         
@@ -34,7 +34,7 @@
         }
         .download-btn-header:active { transform: scale(0.95); }
 
-        .marquee-box { background: #111; color: #fff; padding: 6px; font-weight: bold; font-size: 13px; border-bottom: 1px solid var(--gold); }
+        .marquee-box { background: #111; color: #fff; padding: 8px 6px; font-weight: bold; font-size: 13px; border-bottom: 1px solid var(--gold); }
         
         .vip-earn-box { background: linear-gradient(135deg, #ffffff, #fff9e6); margin: 15px; padding: 20px; border-radius: 20px; border: 3px solid var(--gold); box-shadow: 0 8px 25px rgba(243, 156, 18, 0.25); text-align: center; position: relative; overflow: hidden; }
         .vip-badge { position: absolute; top: 0; right: 0; background: var(--red); color: white; padding: 4px 15px; font-size: 11px; font-weight: bold; border-bottom-left-radius: 12px; }
@@ -466,11 +466,12 @@
 
     function showProfile() {
         if (!currentUser) return alert("Login First!");
+        const code = currentUser.referCode || 'N/A';
         let h = `<h2>👤 MY PROFILE</h2>
                  <p><b>Name:</b> ${currentUser.name}</p>
                  <p><b>Mobile:</b> ${currentUser.mob}</p>
                  <p><b>Balance:</b> ₹${currentUser.bal || 0}</p>
-                 <p><b>Refer Code:</b> <span style="color:var(--gold);">${currentUser.referCode}</span></p>
+                 <p><b>Refer Code:</b> <span style="color:var(--gold);">${code}</span></p>
                  <button type="button" class="btn btn-dark" onclick="logout()" style="margin-top:15px;">LOGOUT</button>`;
         document.getElementById('pContent').innerHTML = h;
         document.getElementById('popup').style.display = 'block';
@@ -494,7 +495,8 @@
         if (currentUser) {
             const uHi = document.getElementById('uHi');
             const vBal = document.getElementById('vBal');
-            if (uHi) uHi.innerText = "Hi, " + currentUser.name + " (Code: " + currentUser.referCode + ")";
+            const code = currentUser.referCode || 'N/A';
+            if (uHi) uHi.innerText = "Hi, " + currentUser.name + " (Code: " + code + ")";
             if (vBal) vBal.innerText = "₹" + (currentUser.bal || 0);
         }
     }
